@@ -1,0 +1,164 @@
+\usepackage[english,italian]{babel}
+
+%
+% ENCODING
+%
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{eurosym}
+
+%
+% INDICES & GLOSSARIES (decommentare se si aggiunge un glossario)
+%
+%\usepackage{makeidx}
+%\makeindex
+%\usepackage[acronym]{glossaries}
+%\makeglossaries
+
+%
+% BIBLIOGRAPHY
+%
+\usepackage[numbers,square]{natbib}
+
+\usepackage[hyperpageref]{backref}
+\renewcommand{\backref}[1]{}
+\renewcommand*{\backreftwosep}{ e~}
+\renewcommand*{\backreflastsep}{ e~}
+\renewcommand*{\backrefalt}[4]{%
+   \ifcase #1 %
+      \relax%
+   \or
+      (Citato a pagina~#2)%
+   \else
+      (Citato alle pagine~#2)
+   \fi}
+
+%
+% MATHS
+%
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\numberwithin{equation}{section}
+
+\usepackage{numprint}
+\usepackage{mathcomp}
+\usepackage{gensymb}
+\newcommand{\ud}{\mathop{}\ \mathrm{d}}
+\usepackage{mathtools}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+%
+% IMAGES and TikZ
+%
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{decorations}
+\usetikzlibrary{backgrounds}
+
+\graphicspath{{frontmatter/},{frontmatter/images/},{chapters/images/},{images/},{./}}
+\usepackage{wrapfig}
+
+%
+% TABLES
+%
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[font=small,format=hang,labelfont={sf,bf}]{caption}
+\captionsetup[table]{position=top}
+
+\usepackage{colortbl}
+\newcolumntype{G}{>{\columncolor[gray]{0.8}}c} 
+\usepackage{xcolor} 
+\usepackage{rotating}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+%
+% GENERAL SETTINGS
+%
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{courier}
+
+% Page layout
+\usepackage[a4paper,top=3.0cm,bottom=2.5cm,left=2.0cm,right=2.0cm,%
+bindingoffset=15mm,marginpar=1.5cm,reversemp]{geometry}
+
+% Title page helpers
+\usepackage{chngpage}
+\usepackage{eso-pic}
+\newcommand \InMiddlePage [1]{ %
+\AddToShipoutPicture *{\AtPageCenter {%
+\makebox (0 ,100){\includegraphics %
+[ width =0.6\paperwidth ]{#1}}}}}
+
+% Custom environments
+\newenvironment{abstract} %
+{\null \vfill \begin{center} \bfseries \abstractname \end{center}} %
+{\vfill \null}
+
+\newenvironment{preamble}
+	{\begin{quotation}\footnotesize}
+	{\end{quotation}}
+
+\newenvironment{law}
+	{\begin{quote} \begin{itshape}}
+	{\end{itshape} \end{quote}}
+
+% Blank page helper
+\makeatletter
+\def\cleardoublepage{\clearpage
+\if@twoside
+\ifodd\c@page
+\else
+\null\thispagestyle{empty}\clearpage
+\fi
+\fi}
+\makeatother
+
+% Headers and footers (allineati a oneside)
+\usepackage{fancyhdr}
+\pagestyle{fancy} 
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhead{}
+\fancyhead[R]{\bfseries \thepage}
+\fancyhead[L]{\bfseries \leftmark}
+\fancyfoot{}
+\renewcommand{\footrulewidth}{0.0pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ $\:-\:$ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\S \thesection\ $\,-\,$ #1}}
+
+% Chapter title style
+\usepackage[Sonny]{fncychap}
+
+\usepackage[italian]{varioref}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\frenchspacing
+\usepackage{enumerate}
+\usepackage{comment}
+
+% Hypertext links and PDF metadata
+\usepackage[colorlinks,hyperindex,pagebackref]{hyperref}
+\hypersetup{
+			pdftitle={VisionTrack: Underwater Object Detection and Tracking - Stato dell'Arte},
+			pdfsubject={Universit\`a Politecnica delle Marche, Facolt\`a di Ingegneria},
+			pdfauthor={Gruppo VisionTrack},
+			pdfkeywords={underwater object detection, multi-object tracking, YOLO, ByteTrack, BoT-SORT, computer vision},
+			citecolor=black,
+			filecolor=black,
+			linkcolor=black,
+			urlcolor=black
+}
+
+\usepackage{subfig}
+
+% --- Segnaposto visibili per i dati che solo il team puo' inserire ---
+\newcommand{\DACOMPILARE}[1]{\colorbox{yellow!70}{\textbf{\footnotesize[#1]}}}
+\newcommand{\nr}{n.r.}

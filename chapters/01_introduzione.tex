@@ -1,0 +1,75 @@
+\chapter{Introduzione}
+\label{chap:introduzione}
+
+\section{Contesto Applicativo e Motivazioni}
+\label{sec:contesto}
+
+Il monitoraggio degli ecosistemi marini, la tutela della biodiversit\`a e la gestione sostenibile delle risorse ittiche e dell'acquacoltura richiedono strumenti di osservazione continui, accurati e non invasivi \citep{ebubytetrack2025} \citep{liufms2024}. Tradizionalmente, le campagne di rilevamento subacqueo si basano su ispezioni dirette effettuate da operatori subacquei o su campionamenti fisici mediante reti e draghe; tali approcci comportano tuttavia costi operativi elevati, rischi significativi per la sicurezza umana, limitata copertura spazio-temporale e possibili alterazioni dell'habitat osservato \citep{zhai2023} \citep{zhanganimals2026}.
+
+Negli ultimi anni, la diffusione di veicoli subacquei a comando remoto (\emph{Remotely Operated Vehicles}, ROV) e autonomi (\emph{Autonomous Underwater Vehicles}, AUV), unitamente allo sviluppo di stazioni fisse di osservazione sottomarina, ha reso possibile l'automazione delle attivit\`a di sorveglianza ambientale e ispezione infrastrutturale \citep{he2024} \citep{zhao2022}. Sebbene i sensori acustici (sonar multibeam e a scansione laterale) garantiscano un'ampia portata anche in condizioni di visibilit\`a nulla, essi soffrono di bassa risoluzione spaziale, elevato rumore di fondo e assenza di informazioni cromatiche, risultando poco adatti al riconoscimento fine delle specie a breve e media distanza \citep{zhao2022}. Al contrario, i sensori ottici nello spettro visibile forniscono immagini ad alta densit\`a informativa --- ricche di dettagli morfologici, cromatici e tessiturali --- che abilitano l'impiego di algoritmi avanzati di \emph{Computer Vision} e \emph{Deep Learning} per il rilevamento, la classificazione e il tracciamento temporale della fauna marina \citep{jian2021} \citep{ebubytetrack2025}.
+
+In questo scenario si colloca il progetto \textbf{VisionTrack}, il cui obiettivo \`e lo sviluppo e la validazione di una pipeline software automatizzata per l'\emph{Underwater Object Detection} e il \emph{Multi-Object Tracking} (MOT). Il sistema \`e progettato per elaborare sequenze video acquisite in ambiente sottomarino, individuare organismi marini di interesse (pesci e fauna bentonica) e ricostruirne le traiettorie spazio-temporali assegnando a ciascun individuo un identificativo univoco e persistente nel tempo.
+
+\section{Sfide Fisiche e Computazionali dell'Ambiente Subacqueo}
+\label{sec:sfide_subacquee}
+
+Nonostante i rapidi progressi ottenuti dai modelli di visione artificiale in scenari terrestri (quali guida autonoma e videosorveglianza urbana), la trasposizione diretta di tali architetture al dominio subacqueo comporta un significativo degrado delle prestazioni a causa di fattori fisici, biologici e sistemistici peculiari \citep{jian2021} \citep{li2022}:
+
+\begin{itemize}
+    \item \textbf{Degradazione ottica e torbidit\`a:} la propagazione della luce nella colonna d'acqua \`e governata dall'assorbimento selettivo dipendente dalla lunghezza d'onda e dai fenomeni di diffusione (\emph{scattering}). Le componenti a lunghezza d'onda maggiore (rosso e arancione) vengono attenuate gi\`a nei primi metri di profondit\`a, generando marcate dominanti cromatiche blu-verdi \citep{li2022} \citep{liufms2024}. Parallelamente, il \emph{forward scattering} sfoca i contorni degli oggetti, mentre il \emph{backscattering} dovuto al particolato sospeso introduce un effetto nebbia che riduce drasticamente il contrasto e la profondit\`a di campo \citep{li2022}.
+    \item \textbf{Mimetismo e target di piccole dimensioni:} gli organismi bentonici (quali ricci di mare, stelle marine, oloturie e molluschi) e molte specie ittiche presentano livree mimetiche che si confondono con fondali rocciosi o sabbiosi ad alta complessit\`a tessiturale. Inoltre, la ridotta dimensione apparente dei bersagli lontani riduce il numero di pixel utili per l'estrazione delle feature discriminative nelle reti convoluzionali \citep{liufms2024} \citep{zhao2022}.
+    \item \textbf{Occlusioni e dinamica non lineare:} i pesci si muovono spesso in banchi densi caratterizzati da rapidi cambi di direzione, accelerazioni improvvise, deformazioni posturali non rigide e frequenti sovrapposizioni reciproche \citep{zhai2023} \citep{ebubytetrack2025}. Tali condizioni mettono in crisi sia i modelli di predizione cinematica lineare sia i descrittori di apparenza visiva, aumentando il rischio di frammentazione delle traiettorie e di scambi di identit\`a (\emph{ID switches}).
+    \item \textbf{Moto proprio della camera e vincoli hardware:} nelle riprese effettuate da piattaforme mobili (ROV/AUV), le correnti marine e le turbolenze inducono movimenti bruschi dell'ottica che si sommano al moto proprio dei bersagli \citep{he2024}. Al contempo, l'integrazione a bordo di veicoli autonomi impone stringenti vincoli di potenza, memoria e capacit\`a di calcolo (tipici di schede \emph{embedded} quali NVIDIA Jetson TX2), rendendo indispensabile un attento bilanciamento tra accuratezza predittiva e velocit\`a di inferenza in tempo reale \citep{zhao2022} \citep{zhanganimals2026}.
+\end{itemize}
+
+\section{Rassegne esistenti e lacuna nella letteratura}
+\label{sec:lacuna}
+
+Sul tema esistono già  rassegne di qualità, ma con focus diversi da quello di VisionTrack. \citep{jian2021} passano in rassegna l'elaborazione e l'analisi delle immagini subacquee; \citep{xu2023review} propongono una revisione sistematica dell'\emph{object detection} subacqueo basata su \emph{deep learning} e mostrano, con esperimenti, che tra miglioramento dell'immagine e accuratezza del rilevamento non esiste una correlazione positiva stretta, e che il \emph{domain shift} introdotto dall'\emph{enhancement} non può essere ignorato; \citep{terven2023yolo} e \citep{zou2023survey} ricostruiscono l'evoluzione dei rilevatori (da YOLOv1 a YOLOv8 e YOLO-NAS e, rispettivamente, venti anni di \emph{object detection}), ma in un dominio generale, senza considerare le condizioni subacquee. Sul fronte dei dati, iniziative come FathomNet \citep{katija2022fathomnet} aggregano immagini annotate da esperti per addestrare modelli di visione per l'oceano.
+
+Dai lavori considerati emergono dunque tre aspetti poco trattati in modo congiunto: (i) la lettura \emph{insieme} di detection e \emph{multi-object tracking} come pipeline unica; (ii) i vincoli di esecuzione su schede \emph{embedded} di classe Jetson valutati sull'intera pipeline e non sul solo rilevatore; (iii) il rigore del protocollo di valutazione (tipo di \emph{split}, metriche riportate, hardware dichiarato). Questa rassegna si propone di colmare tale lacuna nel perimetro di VisionTrack.
+
+\section{Tipo di revisione e domande di ricerca}
+\label{sec:rq}
+
+La revisione è impostata come \emph{systematic literature review} in senso ingegneristico, con carattere di \emph{mapping study}, secondo le linee guida di \citep{kitchenham2007} e \citep{petersen2008mapping}, e riportata con PRISMA 2020 \citep{page2021prisma}. Non è prevista una meta-analisi, perché gli studi non misurano la stessa cosa nello stesso modo; non si applicano checklist cliniche di rischio di \emph{bias}, che sono tarate su disegni sperimentali medici, e al loro posto si valuta la completezza del \emph{reporting} (Sezione~\ref{sec:reporting_quality}). Poiché si tratta di un ambito ingegneristico, le domande di ricerca sono formulate con il framework \emph{CIMO} (\emph{Context--Intervention--Mechanism--Outcome}), indicato per ingegneria e \emph{design research}.
+
+\begin{table}[htbp]
+\centering
+\caption{Formulazione della domanda di ricerca con il framework CIMO.}
+\label{tab:cimo}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+\textbf{Elemento} & \textbf{Applicazione a VisionTrack} \\
+\midrule
+Context & Video RGB subacquei di fauna marina acquisiti da stazioni fisse o veicoli ROV/AUV, con torbidità, bersagli piccoli, occlusioni e moto della camera; calcolo limitato (classe NVIDIA Jetson). \\
+Intervention & Pipeline \emph{tracking-by-detection}: eventuale \emph{enhancement}, rilevatore \emph{single-stage} leggero e tracker multi-oggetto. \\
+Mechanism & Scelte architetturali (famiglia e taglia del rilevatore, associazione con o senza Re-ID, compensazione del moto camera) e protocollo di valutazione adottato. \\
+Outcome & Accuratezza (mAP, HOTA, IDF1, MOTA), stabilità  delle identità  (IDSW), velocità  e latenza (FPS, $t_{95}$), memoria. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Da questa formulazione derivano le seguenti domande di ricerca:
+\begin{description}
+    \item[RQ1] Quali rilevatori \emph{single-stage} leggeri sono stati validati in ambiente subacqueo e con quale compromesso tra accuratezza, complessità  e velocità?
+    \item[RQ2] Quali tracker \emph{tracking-by-detection} sono stati applicati alla fauna marina e quali evidenze esistono su occlusioni, Re-ID e moto della camera?
+    \item[RQ3] Quali evidenze esistono sull'esecuzione di detection e tracking su piattaforme \emph{embedded} (in particolare Jetson)?
+    \item[RQ4] Con quali protocolli di valutazione (\emph{split} dei dati, metriche, hardware dichiarato) sono riportati i risultati, e quanto sono confrontabili?
+\end{description}
+
+\section{Obiettivi della Rassegna e Struttura del Documento}
+\label{sec:struttura_documento}
+
+Per affrontare in modo sistematico le criticit\`a appena delineate, la letteratura recente converge verso il paradigma modulare \emph{Tracking-by-Detection} (TBD), nel quale un modulo di pre-elaborazione visiva opzionale alimenta un rilevatore (\emph{detector}) ad alta velocit\`a, le cui predizioni vengono successivamente associate tra fotogrammi consecutivi da un algoritmo di tracciamento multi-oggetto (\emph{tracker}) \citep{zhai2023} \citep{ebubytetrack2025}.
+
+La presente relazione sullo Stato dell'Arte ha lo scopo di analizzare criticamente le soluzioni proposte nella letteratura scientifica per ciascuno stadio della pipeline (\emph{image enhancement}, \emph{object detection}, \emph{multi-object tracking} e ottimizzazione per piattaforme \emph{edge}) al fine di individuare le lacune metodologiche aperte e motivare rigorosamente le scelte architetturali del progetto \textbf{VisionTrack}.
+
+Il documento \`e organizzato come segue:
+\begin{itemize}
+    \item il \textbf{Capitolo~\ref{chap:metodologia}} descrive il protocollo sistematico adottato per la ricerca bibliografica (banche dati interrogate, registro delle ricerche, criteri di inclusione ed esclusione, procedura di screening, estrazione dei dati, flusso di selezione PRISMA 2020 e limiti della revisione);
+    \item il \textbf{Capitolo~\ref{chap:analisi_letteratura}} presenta l'analisi comparativa delle tecniche di pre-processing, delle architetture di detection della famiglia YOLO e dei principali paradigmi di tracking (SORT, ByteTrack, BoT-SORT, DeepSORT, StrongSORT e OC-SORT), sintetizzando i compromessi prestazionali in apposite matrici di \emph{trade-off} e analizzando la completezza del \emph{reporting} degli studi;
+    \item il \textbf{Capitolo~\ref{chap:discussione}} discute i limiti emersi dagli studi analizzati, definisce il posizionamento tecnico di VisionTrack rispetto allo stato dell'arte e giustifica le scelte progettuali adottate per la pipeline e la sua validazione;
+    \item l'\textbf{Appendice~\ref{app:query}} riporta nel dettaglio la formulazione esatta delle query eseguite sui singoli database bibliografici.
+\end{itemize}

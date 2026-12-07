@@ -1,0 +1,238 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ebu et~al.(2025)Ebu, Nabi, Shah, Prior, Grossi, Rowell, Wallace, Ball,
+  and Moorhead]{ebubytetrack2025}
+Iffat~Era Ebu, M~M Nabi, Chiranjibi Shah, Jack Prior, Matthew~D. Grossi,
+  Timothy Rowell, Farron Wallace, John~E. Ball, and Robert Moorhead.
+\newblock Large-scale underwater multi-fish tracking using the {ByteTrack}
+  algorithm.
+\newblock In \emph{OCEANS 2025 (MTS/IEEE)}, 2025.
+
+\bibitem[Liu et~al.(2025)Liu, Wu, Li, and Lin]{liufms2024}
+Mingxin Liu, Yujie Wu, Ruixin Li, and Cong Lin.
+\newblock {LFN-YOLO}: precision underwater small object detection via a
+  lightweight reparameterized approach.
+\newblock \emph{Frontiers in Marine Science}, 11:\penalty0 1513740, 2025.
+\newblock \doi{10.3389/fmars.2024.1513740}.
+\newblock Pubblicato il 23 gennaio 2025.
+
+\bibitem[Zhai et~al.(2023)Zhai, Wei, Wu, Zhao, and Huang]{zhai2023}
+Xianyi Zhai, Honglei Wei, Hongda Wu, Qing Zhao, and Meng Huang.
+\newblock Multi-target tracking algorithm in aquaculture monitoring based on
+  deep learning.
+\newblock \emph{Ocean Engineering}, 289:\penalty0 116005, 2023.
+\newblock \doi{10.1016/j.oceaneng.2023.116005}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhang, and Liu]{zhanganimals2026}
+Hanyu Zhang, Zhongde Zhang, and Weiping Liu.
+\newblock An ultra-lightweight fish detection model for real-time aquatic
+  animal monitoring on embedded platforms.
+\newblock \emph{Animals}, 16\penalty0 (17):\penalty0 2640, 2026.
+\newblock \doi{10.3390/ani16172640}.
+
+\bibitem[He et~al.(2024)He, Huang, Liu, Zhao, and Li]{he2024}
+Mingle He, Yang-Cheng Huang, Heng Liu, Yao Zhao, and Jun-Yi Li.
+\newblock A structural re-parameterization multiple object tracking algorithm
+  for underwater unmanned autonomous systems.
+\newblock In \emph{2024 IEEE International Conference on Unmanned Systems
+  (ICUS)}, pages 955--960, 2024.
+\newblock \doi{10.1109/ICUS61736.2024.10840006}.
+
+\bibitem[Zhao et~al.(2022)Zhao, Zheng, Sun, and Zhang]{zhao2022}
+Shijia Zhao, Jiachun Zheng, Shidan Sun, and Lei Zhang.
+\newblock An improved {YOLO} algorithm for fast and accurate underwater object
+  detection.
+\newblock \emph{Symmetry}, 14\penalty0 (8):\penalty0 1669, 2022.
+\newblock \doi{10.3390/sym14081669}.
+
+\bibitem[Jian et~al.(2021)Jian, Liu, Luo, Lu, Yu, and Dong]{jian2021}
+Muwei Jian, Xiangyu Liu, Hanjiang Luo, Xiangwei Lu, Hui Yu, and Junyu Dong.
+\newblock Underwater image processing and analysis: A review.
+\newblock \emph{Signal Processing: Image Communication}, 91:\penalty0 116088,
+  2021.
+\newblock \doi{10.1016/j.image.2020.116088}.
+
+\bibitem[Li et~al.(2022)Li, Fan, Cai, Lyu, and Ren]{li2022}
+Peng Li, Yibing Fan, Zhengyang Cai, Zhiyu Lyu, and Weijie Ren.
+\newblock Detection method of marine biological objects based on image
+  enhancement and improved {YOLOv5S}.
+\newblock \emph{Journal of Marine Science and Engineering}, 10\penalty0
+  (10):\penalty0 1503, 2022.
+\newblock \doi{10.3390/jmse10101503}.
+
+\bibitem[Xu et~al.(2023)Xu, Zhang, Song, Mei, He, and Liotta]{xu2023review}
+Shubo Xu, Minghua Zhang, Wei Song, Haibin Mei, Qi~He, and Antonio Liotta.
+\newblock A systematic review and analysis of deep learning-based underwater
+  object detection.
+\newblock \emph{Neurocomputing}, 527:\penalty0 204--232, 2023.
+\newblock \doi{10.1016/j.neucom.2023.01.056}.
+
+\bibitem[Terven et~al.(2023)Terven, C{\'o}rdova-Esparza, and
+  Romero-Gonz{\'a}lez]{terven2023yolo}
+Juan Terven, Diana-Margarita C{\'o}rdova-Esparza, and Julio-Alejandro
+  Romero-Gonz{\'a}lez.
+\newblock A comprehensive review of {YOLO} architectures in computer vision:
+  From {YOLOv1} to {YOLOv8} and {YOLO-NAS}.
+\newblock \emph{Machine Learning and Knowledge Extraction}, 5\penalty0
+  (4):\penalty0 1680--1716, 2023.
+\newblock \doi{10.3390/make5040083}.
+
+\bibitem[Zou et~al.(2023)Zou, Chen, Shi, Guo, and Ye]{zou2023survey}
+Zhengxia Zou, Keyan Chen, Zhenwei Shi, Yuhong Guo, and Jieping Ye.
+\newblock Object detection in 20 years: A survey.
+\newblock \emph{Proceedings of the IEEE}, 111\penalty0 (3):\penalty0 257--276,
+  2023.
+\newblock \doi{10.1109/JPROC.2023.3238524}.
+
+\bibitem[Katija et~al.(2022)Katija, Orenstein, Schlining, Lundsten, Barnard,
+  Sainz, Boulais, Cromwell, Butler, Woodward, and Bell]{katija2022fathomnet}
+Kakani Katija, Eric Orenstein, Brian Schlining, Lonny Lundsten, Kevin Barnard,
+  Giovanna Sainz, Oceane Boulais, Megan Cromwell, Erin Butler, Benjamin
+  Woodward, and Katherine L.~C. Bell.
+\newblock {FathomNet}: A global image database for enabling artificial
+  intelligence in the ocean.
+\newblock \emph{Scientific Reports}, 12:\penalty0 15914, 2022.
+\newblock \doi{10.1038/s41598-022-19939-2}.
+
+\bibitem[Kitchenham and Charters(2007)]{kitchenham2007}
+Barbara Kitchenham and Stuart Charters.
+\newblock Guidelines for performing systematic literature reviews in software
+  engineering.
+\newblock Technical Report EBSE-2007-01, Keele University and Durham
+  University, 2007.
+
+\bibitem[Petersen et~al.(2008)Petersen, Feldt, Mujtaba, and
+  Mattsson]{petersen2008mapping}
+Kai Petersen, Robert Feldt, Shahid Mujtaba, and Michael Mattsson.
+\newblock Systematic mapping studies in software engineering.
+\newblock In \emph{12th International Conference on Evaluation and Assessment
+  in Software Engineering (EASE)}, pages 68--77, 2008.
+
+\bibitem[Page et~al.(2021)Page, McKenzie, Bossuyt, Boutron, Hoffmann, Mulrow,
+  Shamseer, Tetzlaff, Akl, Brennan, et~al.]{page2021prisma}
+Matthew~J. Page, Joanne~E. McKenzie, Patrick~M. Bossuyt, Isabelle Boutron,
+  Tammy~C. Hoffmann, Cynthia~D. Mulrow, Larissa Shamseer, Jennifer~M. Tetzlaff,
+  Elie~A. Akl, Sue~E. Brennan, et~al.
+\newblock The {PRISMA} 2020 statement: an updated guideline for reporting
+  systematic reviews.
+\newblock \emph{BMJ}, 372:\penalty0 n71, 2021.
+\newblock \doi{10.1136/bmj.n71}.
+
+\bibitem[Wang et~al.(2023)]{wang2023enhancement}
+Yudong Wang et~al.
+\newblock Is underwater image enhancement all object detectors need?
+\newblock \emph{arXiv preprint arXiv:2311.18814}, 2023.
+
+\bibitem[Pedersen et~al.(2019)Pedersen, Bruslund~Haurum, Gade, and
+  Moeslund]{pedersen2019brackish}
+Malte Pedersen, Joakim Bruslund~Haurum, Rikke Gade, and Thomas~B. Moeslund.
+\newblock Detection of marine animals in a new underwater dataset with varying
+  visibility.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR) Workshops}, pages 18--26, 2019.
+
+\bibitem[Zhang et~al.(2022)Zhang, Sun, Jiang, Yu, Weng, Yuan, Luo, Liu, and
+  Wang]{zhang2022bytetrack}
+Yifu Zhang, Peize Sun, Yi~Jiang, Dongdong Yu, Fucheng Weng, Zehuan Yuan, Ping
+  Luo, Wenyu Liu, and Xinggang Wang.
+\newblock {ByteTrack}: Multi-object tracking by associating every detection
+  box.
+\newblock In \emph{Computer Vision -- ECCV 2022}, pages 1--21. Springer, 2022.
+\newblock \doi{10.1007/978-3-031-20047-2_1}.
+
+\bibitem[Luiten et~al.(2021)Luiten, Osep, Dendorfer, Torr, Geiger,
+  Leal-Taix{\'e}, and Leibe]{luiten2021hota}
+Jonathon Luiten, Aljosa Osep, Patrick Dendorfer, Philip Torr, Andreas Geiger,
+  Laura Leal-Taix{\'e}, and Bastian Leibe.
+\newblock {HOTA}: A higher order metric for evaluating multi-object tracking.
+\newblock \emph{International Journal of Computer Vision}, 129\penalty0
+  (2):\penalty0 548--578, 2021.
+\newblock \doi{10.1007/s11263-020-01375-2}.
+
+\bibitem[Ga{\v{s}}parovi{\'c} et~al.(2023)Ga{\v{s}}parovi{\'c}, Mau{\v{s}}a,
+  Rukavina, and Lerga]{gasparovic2023}
+Boris Ga{\v{s}}parovi{\'c}, Goran Mau{\v{s}}a, Josip Rukavina, and Jonatan
+  Lerga.
+\newblock Evaluating {YOLOV5}, {YOLOV6}, {YOLOV7}, and {YOLOV8} in underwater
+  environment: Is there real improvement?
+\newblock In \emph{2023 8th International Conference on Smart and Sustainable
+  Technologies (SpliTech)}, 2023.
+
+\bibitem[Hu and Chen(2025)]{huchen2025moa}
+Zhenyu Hu and Qi~Chen.
+\newblock {MOA-YOLO}: An accurate, real-time, and lightweight {YOLOv10}-based
+  algorithm for deep-sea fish detection.
+\newblock \emph{IEEE Sensors Journal}, 25\penalty0 (13):\penalty0 23933--23946,
+  2025.
+\newblock \doi{10.1109/JSEN.2025.3574723}.
+
+\bibitem[Tian et~al.(2026)Tian, Li, Zhang, et~al.]{tian2026fishdet}
+Hao Tian, Ming Li, Wei Zhang, et~al.
+\newblock {FishDet-XR} and {FishBoT-SLR-TDR}: A {YOLO11s}-based detection and
+  tracker-side recovery-reranking framework for underwater fish tracking.
+\newblock \emph{Journal of Marine Science and Engineering}, 14, 2026.
+
+\bibitem[Aharon et~al.(2022)Aharon, Orfaig, and Bobrovsky]{aharon2022botsort}
+Nir Aharon, Roy Orfaig, and Ben-Zion Bobrovsky.
+\newblock {BoT-SORT}: Robust associations multi-pedestrian tracking.
+\newblock \emph{arXiv preprint arXiv:2206.14651}, 2022.
+
+\bibitem[Liu et~al.(2024)Liu, Li, Song, and Kulyash]{liuj2024benthic}
+Jian Liu, Qian Li, Shantao Song, and Kaliyeva Kulyash.
+\newblock Detection, tracking and enumeration of marine benthic organisms using
+  an improved {YOLO}+{DeepSORT} network.
+\newblock \emph{IEEE Access}, 12:\penalty0 113866--113878, 2024.
+\newblock \doi{10.1109/ACCESS.2024.3443337}.
+
+\bibitem[Wojke et~al.(2017)Wojke, Bewley, and Paulus]{wojke2017deepsort}
+Nicolai Wojke, Alex Bewley, and Dietrich Paulus.
+\newblock Simple online and realtime tracking with a deep association metric.
+\newblock In \emph{2017 IEEE International Conference on Image Processing
+  (ICIP)}, pages 3645--3649, 2017.
+\newblock \doi{10.1109/ICIP.2017.8296962}.
+
+\bibitem[Du et~al.(2023)Du, Zhao, Song, Zhao, Su, Gong, and
+  Meng]{du2023strongsort}
+Yunhao Du, Zhicheng Zhao, Yang Song, Yanyun Zhao, Fei Su, Tao Gong, and
+  Hongying Meng.
+\newblock {StrongSORT}: Make {DeepSORT} great again.
+\newblock \emph{IEEE Transactions on Multimedia}, 25:\penalty0 8725--8737,
+  2023.
+\newblock \doi{10.1109/TMM.2023.3240881}.
+
+\bibitem[Cao et~al.(2023)Cao, Pang, Weng, Khirodkar, and Kitani]{cao2023ocsort}
+Jinkun Cao, Jiangmiao Pang, Xinshuo Weng, Rawal Khirodkar, and Kris Kitani.
+\newblock Observation-centric {SORT}: Rethinking {SORT} for robust multi-object
+  tracking.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 9686--9696, 2023.
+\newblock \doi{10.1109/CVPR52729.2023.00934}.
+
+\bibitem[Maggiolino et~al.(2023)Maggiolino, Ahmad, Cao, and
+  Kitani]{maggiolino2023deepocsort}
+Gerard Maggiolino, Adnan Ahmad, Jinkun Cao, and Kris Kitani.
+\newblock Deep {OC-SORT}: Multi-pedestrian tracking by adaptive
+  re-identification.
+\newblock In \emph{2023 IEEE International Conference on Image Processing
+  (ICIP)}, pages 3025--3029, 2023.
+\newblock \doi{10.1109/ICIP49359.2023.10222576}.
+
+\bibitem[Nabi et~al.(2026)Nabi, Ebu, Ball, et~al.]{nabiebu2026deepocsort}
+Mahbub~M. Nabi, Ibrahim~A. Ebu, John~E. Ball, et~al.
+\newblock Deep {OC-SORT} algorithm for large-scale underwater multi-fish
+  tracking.
+\newblock In \emph{Proceedings of SPIE -- Ocean Sensing and Monitoring XVIII},
+  2026.
+
+\bibitem[Li et~al.(2025)]{lis2025imm}
+Shuo Li et~al.
+\newblock Multi-fish tracking in underwater environments via interacting
+  multiple model kalman filtering.
+\newblock \emph{Fishes}, 2025.
+
+\end{thebibliography}

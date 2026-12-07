@@ -1,0 +1,120 @@
+\chapter{Stringhe di Ricerca Bibliografica}
+\label{app:query}
+
+In conformit\`a con le linee guida PRISMA 2020 \citep{page2021prisma} e con il protocollo metodologico descritto nel Capitolo~\ref{chap:metodologia}, la presente appendice riporta integralmente le stringhe di interrogazione booleana utilizzate per l'estrazione sistematica della letteratura scientifica.
+
+Le ricerche sono state condotte nel mese di \textbf{novembre 2026} (estrazione primaria il 3 novembre 2026 e consolidamento al 12 novembre 2026) su tre banche dati bibliografiche internazionali (\textbf{Scopus}, \textbf{IEEE Xplore} e \textbf{Web of Science Core Collection}), articolando le query lungo due direttrici tematiche complementari:
+\begin{itemize}
+    \item \textbf{Area 1 --- Object Detection \& Enhancement (\texttt{Q-DET}):} rilevamento visivo di organismi marini, tecniche di miglioramento del contrasto in acque torbide e ottimizzazione di detector \emph{single-stage} su piattaforme \emph{embedded} NVIDIA Jetson;
+    \item \textbf{Area 2 --- Multi-Object Tracking (\texttt{Q-TRK}):} associazione spazio-temporale multi-target, compensazione del moto della camera indotto dalle correnti marine e metriche di valutazione standard (HOTA, IDF1, MOTA, IDSW).
+\end{itemize}
+
+La Tabella~\ref{tab:riepilogo_query} sintetizza la mappatura tra identificativo della query, banca dati interrogata, campo di ricerca e filtri applicati; nelle sezioni successive sono riportate le sintassi esatte eseguite su ciascun motore di ricerca.
+
+\begin{table}[htbp]
+\centering
+\caption{Riepilogo delle sei stringhe di ricerca eseguite sulle banche dati bibliografiche.}
+\label{tab:riepilogo_query}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l l l l X}
+\toprule
+ID Query & Banca Dati & Area Tematica & Campo & Filtri Principali \\
+\midrule
+\rowcolor[gray]{0.95}
+Q-DET-1 & Scopus & Detection & \texttt{TITLE-ABS-KEY} & \texttt{PUBYEAR > 2021}, English, Peer-reviewed \\
+Q-DET-2 & IEEE Xplore & Detection / MOT & \texttt{"All Metadata"} & Journal \& Conference Proceedings, English \\
+\rowcolor[gray]{0.95}
+Q-DET-3 & Scopus & Detection (Jetson) & \texttt{TITLE-ABS-KEY} & Focus hardware \emph{edge}, English \\
+Q-TRK-1 & Scopus & Tracking (MOT) & \texttt{TITLE-ABS-KEY} & \texttt{PUBYEAR > 2021}, English, Peer-reviewed \\
+\rowcolor[gray]{0.95}
+Q-TRK-2 & IEEE Xplore & Detection + MOT & \texttt{"All Metadata"} & Journal \& Conference Proceedings, English \\
+Q-TRK-3 & Web of Science & Tracking \& Metriche & \texttt{TS=} (Topic) & Core Collection, Articles \& Proceedings \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Scopus}
+\label{sec:query_scopus}
+% ==============================================================================
+
+Su \textbf{Scopus} (Elsevier) le interrogazioni sono state indirizzate ai campi titolo, abstract e parole chiave tramite il qualificatore \texttt{TITLE-ABS-KEY}, combinando i sinonimi interni a ciascun blocco con l'operatore \texttt{OR}, intersecando i domini tramite \texttt{AND} ed escludendo i sensori non ottici (\texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}) o i veicoli aerei (\texttt{UAV}, \texttt{drone}) mediante \texttt{AND NOT}.
+
+\paragraph{Query Q-DET-1 (Object Detection subacquea, dal 2022)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+TITLE-ABS-KEY(underwater OR subsea OR "deep sea" OR benthic OR marine) AND TITLE-ABS-KEY("object detection" OR "fish detection" OR "target detection") AND TITLE-ABS-KEY(YOLO* OR RT-DETR OR "single-stage detector" OR "convolutional neural network") AND NOT TITLE-ABS-KEY(sonar OR radar OR acoustic OR satellite) AND PUBYEAR > 2021
+}}
+\end{center}
+
+\paragraph{Query Q-DET-3 (Object Detection su piattaforme NVIDIA Jetson)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+TITLE-ABS-KEY(fish OR brackish OR "marine animal*" OR "marine organism*") AND TITLE-ABS-KEY(underwater OR subsea OR aquaculture OR marine) AND TITLE-ABS-KEY("object detection" OR "fish detection" OR YOLO* OR detector) AND TITLE-ABS-KEY(Jetson) AND NOT TITLE-ABS-KEY(sonar OR acoustic OR UAV OR drone)
+}}
+\end{center}
+
+\paragraph{Query Q-TRK-1 (Multi-Object Tracking subacqueo, dal 2022)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+TITLE-ABS-KEY(underwater OR subsea OR "deep sea" OR benthic OR ROV OR AUV) AND TITLE-ABS-KEY("multi-object tracking" OR "object tracking" OR "fish tracking" OR "MOT") AND TITLE-ABS-KEY(ByteTrack OR BoT-SORT OR DeepSORT OR StrongSORT OR OC-SORT) AND NOT TITLE-ABS-KEY(sonar OR radar OR satellite) AND PUBYEAR > 2021
+}}
+\end{center}
+
+% ==============================================================================
+\section{IEEE Xplore}
+\label{sec:query_ieee}
+% ==============================================================================
+
+Su \textbf{IEEE Xplore} la ricerca \`e stata eseguita tramite la sintassi \emph{Command Search} sul campo \texttt{"All Metadata"}, al fine di intercettare anche i contributi conferenziali (es.\ conferenze IEEE OCEANS e ICUS) in cui gli algoritmi di tracciamento o le piattaforme robotiche (ROV/AUV) sono menzionati nei metadati estesi e nelle parole chiave indicizzate IEEE.
+
+\paragraph{Query Q-DET-2 (Detection e Tracking su metadati completi)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+("All Metadata":(underwater OR subsea OR "deep sea" OR benthic OR ROV OR AUV)) AND ("All Metadata":("object detection" OR "object tracking" OR "multi-object tracking" OR "fish detection" OR "fish tracking")) AND ("All Metadata":("deep learning" OR YOLO* OR CNN OR transformer* OR DeepSORT OR ByteTrack)) NOT ("All Metadata":(sonar OR radar OR satellite))
+}}
+\end{center}
+
+\paragraph{Query Q-TRK-2 (Pipeline congiunta Detection e Multi-Object Tracking)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+(("All Metadata":"underwater" OR "All Metadata":"marine" OR "All Metadata":"AUV" OR "All Metadata":"ROV") AND ("All Metadata":"object detection" OR "All Metadata":"target detection" OR "All Metadata":"YOLO" OR "All Metadata":"RT-DETR") AND ("All Metadata":"object tracking" OR "All Metadata":"multi-object tracking" OR "All Metadata":"ByteTrack" OR "All Metadata":"DeepSORT" OR "All Metadata":"BoT-SORT" OR "All Metadata":"OC-SORT"))
+}}
+\end{center}
+
+% ==============================================================================
+\section{Web of Science Core Collection}
+\label{sec:query_wos}
+% ==============================================================================
+
+Su \textbf{Web of Science} l'interrogazione \`e stata formulata sul campo \emph{Topic} (\texttt{TS=}, comprensivo di titolo, abstract, \emph{Author Keywords} e \emph{Keywords Plus}), vincolando esplicitamente la presenza delle metriche quantitative di tracciamento (\texttt{MOTA}, \texttt{IDF1}, \texttt{MOTP}, \texttt{HOTA}, \texttt{IDSW}) per isolare gli studi dotati di valutazione sperimentale rigorosa.
+
+\paragraph{Query Q-TRK-3 (Multi-Object Tracking e metriche quantitative)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+TS=(underwater OR subsea OR marine OR "deep sea" OR benthic OR ROV OR AUV OR aquaculture OR fish*) AND TS=("multi-object tracking" OR "multiple object tracking" OR "MOT" OR "fish tracking" OR "target tracking") AND TS=(MOTA OR IDF1 OR MOTP OR HOTA OR "ID switch*" OR IDSW OR "CLEAR-MOT" OR "tracking accuracy") AND TS=(ByteTrack OR BoT-SORT OR DeepSORT OR StrongSORT OR OC-SORT OR YOLO*) NOT TS=(sonar OR radar OR acoustic OR satellite OR UAV OR drone)
+}}
+\end{center}
+
+\paragraph{Query Q-DET-4 (Object Detection subacquea su Web of Science: da eseguire)}
+\begin{center}
+\fcolorbox{black!60}{gray!6}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\raggedright\small\ttfamily
+TS=(underwater OR subsea OR "deep sea" OR benthic OR marine) AND TS=("object detection" OR "fish detection" OR "target detection") AND TS=(YOLO* OR RT-DETR OR "single-stage detector" OR "convolutional neural network") NOT TS=(sonar OR radar OR acoustic OR satellite) AND PY=(2022-2026) AND LA=(English)
+}}
+\end{center}
+
+La Q-DET-4 è la traduzione in sintassi Web of Science della Q-DET-1 (stessi blocchi, stessi sinonimi, stesse esclusioni) e serve a completare la matrice di copertura $2\times3$ descritta nella Sezione~\ref{sec:registro}. Il filtro sul tipo di documento (articoli e atti di convegno) va applicato con il pannello \emph{Refine} dopo l'esecuzione. Il numero di risultati va registrato nella Tabella~\ref{tab:registro}.

@@ -1,0 +1,231 @@
+\chapter{Metodologia di Revisione della Letteratura}
+\label{chap:metodologia}
+
+\section{Tipo di revisione e impostazione}
+\label{sec:tipo_review}
+
+La rassegna è una \emph{systematic literature review} di tipo \emph{mapping}, impostata secondo \citep{kitchenham2007} e \citep{petersen2008mapping} e riportata con PRISMA 2020 \citep{page2021prisma}. L'obiettivo non è stimare un effetto, ma mappare quali soluzioni esistono per ogni stadio della pipeline, con quali risultati e con quali protocolli di valutazione, per rispondere alle domande RQ1--RQ4 della Sezione~\ref{sec:rq}. Per questo motivo non è prevista una meta-analisi, e al posto della valutazione formale del rischio di \emph{bias} si effettua una valutazione della completezza del \emph{reporting} (Sezione~\ref{sec:reporting_quality}).
+
+\section{Protocollo Sistematico e Banche Dati Consultate}
+\label{sec:banche_dati}
+
+Per garantire rigore metodologico, trasparenza e riproducibilit\`a nell'analisi dello stato dell'arte, la rassegna bibliografica \`e stata condotta secondo le linee guida \emph{Preferred Reporting Items for Systematic Reviews and Meta-Analyses} (PRISMA 2020) \citep{page2021prisma}. L'indagine ha riguardato la letteratura scientifica sottoposta a revisione paritaria (\emph{peer-reviewed}) pubblicata su riviste internazionali e atti di conferenza del settore.
+
+La ricerca sistematica \`e stata eseguita nel mese di \textbf{novembre 2026} (estrazione primaria il 3 novembre 2026, con verifica e consolidamento fino al 12 novembre 2026) interrogando tre banche dati bibliografiche di riferimento per l'ingegneria dell'informazione e le tecnologie marine:
+\begin{itemize}
+    \item \textbf{Scopus} (Elsevier): selezionato per l'ampia copertura interdisciplinare tra visione artificiale, ingegneria oceanica e monitoraggio ambientale;
+    \item \textbf{IEEE Xplore}: interrogato per la rilevanza delle pubblicazioni su elaborazione delle immagini, sistemi \emph{embedded} e robotica subacquea (ROV/AUV);
+    \item \textbf{Web of Science (WoS Core Collection)}: impiegato per consolidare la copertura su riviste indicizzate ad alto impatto nei domini dell'acquacoltura, dell'ecologia marina e del \emph{Deep Learning}.
+\end{itemize}
+
+A valle delle interrogazioni strutturate sui database, il corpus \`e stato integrato mediante analisi delle citazioni (\emph{backward} e \emph{forward citation searching}) a partire dalle rassegne di settore \citep{jian2021} \citep{wang2023enhancement} e dagli studi fondazionali sugli algoritmi di riferimento \citep{pedersen2019brackish} \citep{zhang2022bytetrack}.
+
+Prima di lanciare le ricerche è stato definito un \textbf{insieme di controllo} di studi noti a priori come rilevanti: ogni query deve recuperarli tutti e, in caso contrario, viene corretta in base alle parole con cui lo studio mancante è scritto. Esito del test: \DACOMPILARE{N studi recuperati su N; eventuali correzioni}. I record sono stati esportati con abstract, importati in Zotero con una collezione per banca dati (così da conservare la provenienza di ogni record) e deduplicati; lo screening è stato eseguito su foglio Excel o su Rayyan \DACOMPILARE{indicare lo strumento effettivamente usato}.
+
+\section{Strategia di Ricerca e Struttura delle Query}
+\label{sec:strategia_query}
+
+In coerenza con l'architettura modulare \emph{Tracking-by-Detection} di \textbf{VisionTrack}, la strategia di ricerca \`e stata articolata in due filoni tematici complementari:
+\begin{enumerate}
+    \item \textbf{Area 1 --- Underwater Object Detection \& Enhancement:} focalizzata sul rilevamento ottico di organismi marini, sull'impatto del pre-processing in acqua torbida e sull'ottimizzazione di architetture \emph{single-stage} per piattaforme \emph{edge} (in particolare NVIDIA Jetson);
+    \item \textbf{Area 2 --- Underwater Multi-Object Tracking (MOT):} dedicata agli algoritmi di associazione spazio-temporale (ByteTrack, BoT-SORT, DeepSORT, StrongSORT, OC-SORT), alla compensazione del moto della camera indotto dalle correnti marine e alle metriche standard di tracciamento.
+\end{enumerate}
+
+Per ciascun filone sono state formulate tre query booleane mirate (sei query complessive), combinando i termini all'interno di ciascuna area semantica mediante l'operatore logico \texttt{OR} e intersecando i blocchi mediante l'operatore \texttt{AND}. Per evitare rumore bibliografico dovuto a modalit\`a sensoriali non ottiche o a scenari fuori dominio, sono stati applicati termini di esclusione tramite l'operatore \texttt{AND NOT} / \texttt{NOT} (\texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}, \texttt{UAV}, \texttt{drone}). La Tabella~\ref{tab:blocchi_query} riassume la struttura concettuale delle query; la sintassi esatta eseguita su ciascun database \`e riportata integralmente nell'\textbf{Appendice~\ref{app:query}}.
+
+\begin{table}[htbp]
+\centering
+\caption{Struttura semantica delle stringhe di ricerca per le aree Detection e Tracking.}
+\label{tab:blocchi_query}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Blocco Logico & Area 1: Object Detection & Area 2: Multi-Object Tracking \\
+\midrule
+\rowcolor[gray]{0.95}
+1. Dominio & \texttt{underwater}, \texttt{subsea}, \texttt{"deep sea"}, \texttt{benthic}, \texttt{marine}, \texttt{aquaculture}, \texttt{ROV}, \texttt{AUV} & \texttt{underwater}, \texttt{subsea}, \texttt{"deep sea"}, \texttt{benthic}, \texttt{marine}, \texttt{ROV}, \texttt{AUV}, \texttt{fish*} \\
+2. Task & \texttt{"object detection"}, \texttt{"fish detection"}, \texttt{"target detection"} & \texttt{"multi-object tracking"}, \texttt{"object tracking"}, \texttt{"fish tracking"}, \texttt{MOT} \\
+\rowcolor[gray]{0.95}
+3. Metodi / Target & \texttt{YOLO*}, \texttt{RT-DETR}, \texttt{"single-stage detector"}, \texttt{CNN}, \texttt{transformer*}, \texttt{Jetson} & \texttt{ByteTrack}, \texttt{BoT-SORT}, \texttt{DeepSORT}, \texttt{StrongSORT}, \texttt{OC-SORT}, \texttt{YOLO*} \\
+4. Metriche & --- & \texttt{MOTA}, \texttt{IDF1}, \texttt{MOTP}, \texttt{HOTA}, \texttt{"ID switch*"}, \texttt{IDSW} \\
+\rowcolor[gray]{0.95}
+5. Esclusioni (\texttt{NOT}) & \texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}, \texttt{UAV}, \texttt{drone} & \texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}, \texttt{UAV}, \texttt{drone} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sui motori di ricerca sono stati applicati filtri automatici per lingua (\emph{English}), tipologia documentale (\emph{Journal Articles} e \emph{Conference Proceedings}) e finestra temporale orientata allo stato dell'arte recente (\texttt{PUBYEAR > 2021}, coprendo il periodo 2022--2026), demandando alla fase di \emph{citation searching} il recupero dei lavori metodologici seminali precedenti al 2022.
+
+\subsection{Registro delle ricerche e copertura delle banche dati}
+\label{sec:registro}
+
+Ogni ricerca va documentata con data, query, filtri e numero di risultati, perché senza traccia la revisione non è riproducibile. La Tabella~\ref{tab:registro} riporta il registro; le sintassi esatte sono nell'Appendice~\ref{app:query}. Poiché ogni banca dati gestisce diversamente le query (campi, operatori, filtri), la stessa domanda è stata tradotta in sintassi diverse. Va notato che la matrice $2\times3$ (due aree $\times$ tre banche dati) non è ancora completa: l'area Detection è stata interrogata su Scopus e IEEE Xplore ma non su Web of Science, mentre l'area Tracking è stata interrogata su tutte e tre. In Appendice~\ref{app:query} è riportata la traduzione Web of Science della query di Detection, da eseguire per chiudere la copertura (stato indicato in tabella).
+
+\begin{table}[htbp]
+\centering
+\caption{Registro delle ricerche bibliografiche (novembre 2026).}
+\label{tab:registro}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l l l X r}
+\toprule
+ID & Banca dati & Area & Filtri & Risultati \\
+\midrule
+Q-DET-1 & Scopus & Detection & PUBYEAR $>$ 2021, inglese, articoli e atti & \DACOMPILARE{N} \\
+Q-DET-3 & Scopus & Detection (Jetson) & inglese & \DACOMPILARE{N} \\
+Q-TRK-1 & Scopus & Tracking & PUBYEAR $>$ 2021, inglese, articoli e atti & \DACOMPILARE{N} \\
+Q-DET-2 & IEEE Xplore & Detection / MOT & riviste e atti, inglese & \DACOMPILARE{N} \\
+Q-TRK-2 & IEEE Xplore & Detection + MOT & riviste e atti, inglese & \DACOMPILARE{N} \\
+Q-TRK-3 & Web of Science (Core Coll.) & Tracking e metriche & articoli e atti & \DACOMPILARE{N} \\
+Q-DET-4 & Web of Science (Core Coll.) & Detection & articoli e atti, 2022--2026 & \emph{da eseguire} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Criteri di Inclusione ed Esclusione}
+\label{sec:criteri_selezione}
+
+I record estratti dalle tre banche dati sono stati esportati in formato strutturato (\texttt{.csv} e \texttt{.txt}), uniti in un archivio unico e sottoposti a deduplicazione automatica e manuale tramite identificativo DOI e titolo. La selezione dei documenti rilevanti \`e stata quindi eseguita su due livelli sequenziali (screening di titolo/abstract e lettura integrale del \emph{full-text}) applicando i seguenti \textbf{criteri di inclusione} (IC):
+
+\begin{itemize}
+    \item \textbf{IC1 (Dominio ottico subacqueo):} studi basati su immagini o sequenze video acquisite nello spettro visibile in ambiente marino, costiero, oceanico o di acquacoltura (da stazioni fisse, ROV o AUV);
+    \item \textbf{IC2 (Pertinenza architetturale):} lavori che affrontano almeno uno stadio della pipeline visiva di interesse: pre-processing/enhancement finalizzato al rilevamento, \emph{object detection} mediante reti \emph{single-stage} (famiglia YOLO, RT-DETR) o \emph{tracking-by-detection} multi-oggetto;
+    \item \textbf{IC3 (Valutazione quantitativa):} presenza di sperimentazione riproducibile con metriche standard di settore per detection ($\mathrm{mAP}@0.5$, $\mathrm{mAP}@0.5:0.95$, Precision, Recall), tracking (HOTA, IDF1, MOTA, IDSW) o efficienza computazionale (FPS, latenza, parametri, FLOPs);
+    \item \textbf{IC4 (Rilevanza per vincoli operativi):} analisi di almeno una criticit\`a chiave per VisionTrack: target piccoli o mimetici, torbidit\`a dell'acqua, moto della camera indotto da correnti o esecuzione su hardware \emph{embedded} (es.\ NVIDIA Jetson);
+    \item \textbf{IC5 (Lingua e sede editoriale):} articoli sottoposti a \emph{peer-review} pubblicati in lingua inglese.
+\end{itemize}
+
+Sono stati invece scartati secondo logica booleana \texttt{OR} i documenti che soddisfacevano almeno uno dei seguenti \textbf{criteri di esclusione} (EC):
+
+\begin{itemize}
+    \item \textbf{EC1 (Sensori non ottici):} studi basati esclusivamente su sonar multibeam/side-scan, radar, LiDAR, immagini termiche o telerilevamento satellitare/aereo;
+    \item \textbf{EC2 (Solo restauro visivo):} lavori di \emph{underwater image enhancement} privi di valutazione sull'impatto a valle su un task di object detection o tracking;
+    \item \textbf{EC3 (Dominio di superficie o terrestre):} algoritmi validati unicamente su navi di superficie (USV), veicoli terrestri o droni aerei;
+    \item \textbf{EC4 (Tipologia documentale o carenza di dati):} duplicati tra database, capitoli di libro, articoli privi di \emph{full-text} accessibile o studi in cui manchino dettagli essenziali sul protocollo sperimentale (dataset, metrica o piattaforma hardware). Le \emph{review} secondarie sono state escluse dalla sintesi quantitativa ma utilizzate come fonte per il \emph{citation searching}.
+\end{itemize}
+
+Per ciascuno studio incluso nella sintesi finale sono stati estratti sistematicamente metadati omogenei: architetture di detection e tracking adottate, eventuali filtri di pre-processing, dataset e numero di classi, modalit\`a di partizionamento dei dati (\emph{split} per frame o per video), metriche di accuratezza e prestazioni computazionali (FPS, parametri, GFLOPs e piattaforma hardware utilizzata).
+
+\section{Procedura di screening ed estrazione dei dati}
+\label{sec:screening}
+
+Lo screening è articolato in tre passi (titolo, abstract, \emph{full-text}). La procedura prevista dal protocollo è lo screening indipendente e in cieco da parte di due revisori, con risoluzione dei conflitti da parte di un terzo; l'accordo tra revisori è misurato con il coefficiente $\kappa$ di Cohen, già  impiegato dal gruppo nell'audit della visibilità  dei dataset. Esiti: revisori \DACOMPILARE{nomi/ruoli}, $\kappa = $ \DACOMPILARE{valore}, conflitti risolti \DACOMPILARE{N}.
+
+Per ogni studio incluso è stata compilata una griglia di estrazione con una colonna per ciascuna domanda di ricerca: RQ1 $\rightarrow$ architettura, modifiche, dataset, metriche di detection; RQ2 $\rightarrow$ tracker, detector associato, metriche di tracking; RQ3 $\rightarrow$ hardware e velocità  dichiarati; RQ4 $\rightarrow$ tipo di \emph{split}, test indipendente, metriche riportate. I dati sono trascritti \emph{come riportati dallo studio}, senza conversioni; quando un dato non è presente si scrive \nr\ (non riportato), senza inventarlo né lasciare la cella vuota. Un dato mancante è esso stesso un risultato della revisione.
+
+\subsection{Valutazione della completezza del \emph{reporting}}
+\label{sec:reporting_quality}
+
+Le checklist di rischio di \emph{bias} usate nelle \emph{systematic review} mediche (ad esempio JBI) sono costruite per disegni clinici e non si adattano a studi di visione artificiale. In coerenza con la natura \emph{mapping} della revisione, si valuta quindi la completezza del \emph{reporting} con sei elementi: (R1) unità  e criterio dello \emph{split} dichiarati (frame, immagine, video); (R2) insieme di test indipendente da quello usato per la selezione del modello; (R3) hardware di inferenza dichiarato; (R4) metriche di tracking standard (almeno MOTA o IDF1, preferibilmente HOTA \citep{luiten2021hota}); (R5) variabilità  tra \emph{seed} o partizioni; (R6) latenza o FPS misurati sulla pipeline completa. I risultati sono nella Sezione~\ref{sec:reporting_results}.
+
+\section{Processo di Selezione e Diagramma di Flusso PRISMA 2020}
+\label{sec:prisma}
+
+Il percorso di identificazione, screening ed eleggibilit\`a \`e schematizzato nel diagramma di flusso PRISMA 2020 riportato in Figura~\ref{fig:prisma_flow}. A partire dai record complessivi individuati nelle tre banche dati (Scopus, IEEE Xplore e Web of Science), la rimozione dei duplicati e lo screening su titolo e abstract hanno permesso di isolare i lavori focalizzati sulla percezione visiva ottica di fauna marina e organismi bentonici.
+
+La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla selezione di \textbf{15 studi primari} ad alta pertinenza per il progetto VisionTrack (superando ampiamente la soglia minima metodologica di 10 articoli), che coprono in modo bilanciato il confronto tra generazioni YOLO in ambiente subacqueo \citep{gasparovic2023} \citep{liufms2024} \citep{huchen2025moa} \citep{zhanganimals2026}, l'effetto delle tecniche di enhancement sul rilevamento \citep{li2022} \citep{wang2023enhancement} e il tracciamento multi-pesce in scenari con occlusioni e moto della camera \citep{zhai2023} \citep{he2024} \citep{ebubytetrack2025} \citep{tian2026fishdet}. A questi si affiancano \textbf{6 riferimenti fondazionali} recuperati tramite \emph{citation searching} relativi ai dataset benchmark e agli algoritmi tracker di riferimento \citep{pedersen2019brackish} \citep{zhang2022bytetrack}, per un totale dichiarato di \textbf{21 pubblicazioni} \DACOMPILARE{verificare il conteggio: in bibliografia sono identificabili 14 studi primari sperimentali}. Le rassegne \citep{jian2021} \citep{xu2023review} \citep{terven2023yolo} \citep{zou2023survey}, la letteratura metodologica \citep{kitchenham2007} \citep{petersen2008mapping} \citep{page2021prisma} \citep{luiten2021hota} e le fonti di dati \citep{katija2022fathomnet} sono usate come riferimenti di contesto e non rientrano nel conteggio degli studi primari. Il lavoro \citep{wang2023enhancement} è disponibile come \emph{preprint} e va trattato come riferimento di contesto, non come studio primario sottoposto a \emph{peer review} (criterio IC5).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={
+        rectangle,
+        rounded corners=2pt,
+        draw=black!80,
+        thick,
+        fill=gray!6,
+        align=center,
+        font=\footnotesize,
+        inner sep=5pt
+    },
+    phase/.style={
+        rectangle,
+        rounded corners=2pt,
+        draw=black!80,
+        thick,
+        fill=gray!22,
+        align=center,
+        font=\footnotesize\bfseries,
+        rotate=90,
+        minimum width=2.1cm,
+        minimum height=0.6cm
+    },
+    arrow/.style={->, >=stealth, thick, draw=black!80}
+]
+
+% Etichette laterali fasi PRISMA
+\node[phase] (ph_id) at (-7.1, 0) {Identificazione};
+\node[phase, minimum width=4.6cm] (ph_sc) at (-7.1, -5.4) {Screening};
+\node[phase] (ph_in) at (-7.1, -11.4) {Inclusione};
+
+% Colonna Sinistra: Banche dati
+\node[box, text width=6.0cm] (id_db) at (-2.3, 0) {
+    \textbf{Record identificati nelle banche dati} ($n=$\,\DACOMPILARE{tot})\\
+    Scopus ($n=$\,\DACOMPILARE{Sco}), IEEE Xplore ($n=$\,\DACOMPILARE{IEEE}), WoS ($n=$\,\DACOMPILARE{WoS})\\
+    \scriptsize\emph{Filtri: lingua inglese, peer-reviewed, anno $> 2021$}
+};
+
+\node[box, text width=6.0cm] (dedup) at (-2.3, -2.7) {
+    \textbf{Record dopo rimozione duplicati} ($n=$\,\DACOMPILARE{dedup})\\
+    \scriptsize\emph{Duplicati rimossi tra database: $n=$\,\DACOMPILARE{dup}}
+};
+
+\node[box, text width=6.0cm] (screen_ta) at (-2.3, -5.4) {
+    \textbf{Record sottoposti a screening titolo/abstract}\\
+    \scriptsize\emph{Esclusi per dominio non ottico o fuori scopo (EC1--EC3): $n=$\,\DACOMPILARE{excl ta}}
+};
+
+\node[box, text width=6.0cm] (full_elig) at (-2.3, -8.1) {
+    \textbf{Articoli valutati in full-text} ($n=$\,\DACOMPILARE{ft})\\
+    \scriptsize\emph{Esclusi per assenza di metriche detection/MOT o dati replicabili (EC2, EC4): $n=$\,\DACOMPILARE{excl ft}}
+};
+
+\node[box, text width=6.0cm] (db_inc) at (-2.3, -10.5) {
+    \textbf{Studi primari inclusi dalle banche dati}\\
+    ($n = 15$ articoli core su detection, enhancement e MOT)
+};
+
+% Colonna Destra: Citation Searching
+\node[box, text width=5.1cm] (id_cit) at (4.3, 0) {
+    \textbf{Record da altre fonti}\\
+    \emph{Citation searching} da review e bibliografie\\
+    ($n=$\,\DACOMPILARE{cit})
+};
+
+\node[box, text width=5.1cm] (cit_screen) at (4.3, -4.0) {
+    \textbf{Record valutati per pertinenza}\\
+    \scriptsize\emph{Screening su dataset e baseline algoritmiche}
+};
+
+\node[box, text width=5.1cm] (cit_inc) at (4.3, -8.1) {
+    \textbf{Riferimenti fondazionali inclusi} ($n = 6$)\\
+    \scriptsize\emph{Dataset benchmark e tracker di riferimento}
+};
+
+% Box Finale Unificato
+\node[box, text width=11.7cm, fill=gray!14] (final_inc) at (1.0, -12.7) {
+    \textbf{Totale studi inclusi nella sintesi dello Stato dell'Arte ($N = 21$)}\\
+    \scriptsize 15 studi primari dal protocollo sistematico (criterio minimo $\ge 10$ soddisfatto) + 6 riferimenti metodologici e benchmark
+};
+
+% Frecce
+\draw[arrow] (id_db) -- (dedup);
+\draw[arrow] (dedup) -- (screen_ta);
+\draw[arrow] (screen_ta) -- (full_elig);
+\draw[arrow] (full_elig) -- (db_inc);
+
+\draw[arrow] (id_cit) -- (cit_screen);
+\draw[arrow] (cit_screen) -- (cit_inc);
+
+\draw[arrow] (db_inc.south) -- (-2.3, -11.6) -- (1.0, -11.6) -- (final_inc.north);
+\draw[arrow] (cit_inc.south) -- (4.3, -11.6) -- (1.0, -11.6);
+
+\end{tikzpicture}
+\caption{Diagramma di flusso PRISMA 2020 relativo al processo di identificazione, screening e selezione della letteratura per il progetto VisionTrack.}
+\label{fig:prisma_flow}
+\end{figure}
+
+\section{Limiti della revisione}
+\label{sec:limiti_review}
+
+La revisione ha limiti che vanno dichiarati. (i) Sono state interrogate tre banche dati generaliste; non sono state usate banche dati disciplinari come Compendex o ACM Digital Library, che per l'ingegneria sarebbero una terza fonte utile. (ii) La finestra temporale (dal 2022) e la sola lingua inglese possono escludere lavori precedenti o non anglofoni, parzialmente compensati dal \emph{citation searching}. (iii) La letteratura grigia (rapporti tecnici, tesi) è esclusa. (iv) Il numero di studi primari è ridotto e molti hanno dataset diversi, quindi i confronti numerici tra studi sono indicativi e non costituiscono una graduatoria. (v) Per alcuni studi recenti il \emph{full-text} non è stato verificato dal gruppo (indicati con $\dagger$ nelle tabelle del Capitolo~\ref{chap:analisi_letteratura}). (vi) Lo screening dipende dal numero di revisori e dal loro accordo (Sezione~\ref{sec:screening}). (vii) Il rischio di \emph{publication bias} è presente perché gli studi tendono a riportare i risultati migliori.

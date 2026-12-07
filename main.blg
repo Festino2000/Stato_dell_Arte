@@ -1,0 +1,62 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 29 items.
+A level-1 auxiliary file: frontmatter/frontispiece.aux
+Reallocating 'name_of_file' (item size: 1) to 29 items.
+A level-1 auxiliary file: chapters/01_introduzione.aux
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+A level-1 auxiliary file: chapters/02_metodologia.aux
+Reallocating 'name_of_file' (item size: 1) to 36 items.
+A level-1 auxiliary file: chapters/03_analisi_letteratura.aux
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+A level-1 auxiliary file: chapters/04_discussione.aux
+Reallocating 'name_of_file' (item size: 1) to 29 items.
+A level-1 auxiliary file: appendix/appendice_query.aux
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+A level-1 auxiliary file: backmatter/bibliography.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: unsrtnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+You've used 30 entries,
+            2481 wiz_defined-function locations,
+            747 strings with 11870 characters,
+and the built_in function-call counts, 14135 in all, are:
+= -- 1102
+> -- 972
+< -- 12
++ -- 354
+- -- 294
+* -- 1204
+:= -- 2319
+add.period$ -- 112
+call.type$ -- 30
+change.case$ -- 60
+chr.to.int$ -- 30
+cite$ -- 30
+duplicate$ -- 653
+empty$ -- 1162
+format.name$ -- 330
+if$ -- 2970
+int.to.chr$ -- 1
+int.to.str$ -- 31
+missing$ -- 29
+newline$ -- 179
+num.names$ -- 90
+pop$ -- 246
+preamble$ -- 1
+purify$ -- 30
+quote$ -- 0
+skip$ -- 395
+stack$ -- 0
+substring$ -- 613
+swap$ -- 131
+text.length$ -- 8
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 210
+warning$ -- 0
+while$ -- 103
+width$ -- 0
+write$ -- 434

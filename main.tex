@@ -1,0 +1,35 @@
+\documentclass[a4paper,11pt,oneside,reqno,table]{book}
+
+\usepackage{packages}
+
+\begin{document}
+
+% FRONTISPIECE %
+\include{frontmatter/frontispiece}
+
+%% FRONTMATTER %%
+\frontmatter
+
+\tableofcontents   
+\listoffigures
+\listoftables
+
+%% MAINMATTER %%
+\mainmatter
+
+\include{chapters/01_introduzione}
+\include{chapters/02_metodologia}
+\include{chapters/03_analisi_letteratura}
+\include{chapters/04_discussione}
+
+% APPENDICES %
+\appendix
+\include{appendix/appendice_query}
+
+%% BACKMATTER %%
+\backmatter
+
+% BIBLIOGRAPHY WITH BIBTEX %
+\include{backmatter/bibliography}
+
+\end{document}

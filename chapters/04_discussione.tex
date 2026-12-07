@@ -1,0 +1,287 @@
+\chapter{Discussione e Posizionamento di VisionTrack}\label{chap:discussione}
+
+L'analisi sistematica della letteratura condotta nel Capitolo~\ref{chap:analisi_letteratura} ha evidenziato come la visione artificiale in ambiente subacqueo abbia compiuto significativi progressi grazie all'adozione di rivelatori \emph{single-stage} compatti e paradigmi di tracciamento \emph{tracking-by-detection}. Tuttavia, il confronto incrociato tra metriche di accuratezza, continuit\`a delle identit\`a e costi computazionali mostra che la maggior parte delle soluzioni proposte \`e ottimizzata su singoli aspetti o valutata su hardware desktop ad alte prestazioni, lasciando aperte criticit\`a rilevanti per l'impiego operativo su piattaforme \emph{embedded} a bordo di veicoli subacquei senza pilota (ROV/AUV).
+
+In questo capitolo vengono dapprima sintetizzati i limiti strutturali dello Stato dell'Arte (Sezione~\ref{sec:limiti_attuali}) e le conseguenti opportunit\`a di intervento (Sezione~\ref{sec:opportunita}); successivamente si definiscono il posizionamento tecnologico e le scelte architetturali di \textbf{VisionTrack} (Sezione~\ref{sec:posizionamento_visiontrack}), per poi formalizzare il valore aggiunto e il quadro quantitativo di verifica basato su KPI, Test Procedure e Test Case (Sezione~\ref{sec:valore_aggiunto_kpi}).
+
+% ==============================================================================
+\section{Limiti attuali e lacune emerse dalla letteratura}\label{sec:limiti_attuali}
+% ==============================================================================
+
+Dall'esame comparativo degli studi selezionati emergono quattro principali lacune scientifiche e ingegneristiche che ostacolano il trasferimento tecnologico verso sistemi autonomi reali.
+
+\subsection{Compromesso irrisolto tra enhancement visivo e vincoli real-time}
+Le tecniche di ripristino e miglioramento dell'immagine subacquea sono spesso progettate per migliorare la qualità  percettiva più che le prestazioni del rivelatore a valle~\citep{jian2021} \citep{xu2023review}: \citep{xu2023review} non trovano una correlazione positiva stretta tra \emph{enhancement} e accuratezza di detection. Approcci basati su Retinex nello spazio HSV~\citep{zhai2023} o su reti dedicate al ripristino cromatico~\citep{huchen2025moa} sono usati in diversi studi, ma il loro costo computazionale a bordo non è quantificato in modo isolato. Per contro, un filtro leggero come CLAHE mostra un guadagno documentato ($+2{,}6$ punti di $\text{AP}_{50}$ in~\citep{li2022}), ottenuto però con un protocollo esposto a possibile \emph{data leakage} (Sezione~\ref{sec:enhancement}). Resta quindi aperto il compromesso tra beneficio sul rilevatore e latenza su hardware \emph{embedded}.
+
+\subsection{Complessit\`a architetturale contro generalizzazione e portabilit\`a edge}
+Un filone consistente della letteratura recente propone modifiche strutturali profonde alle architetture YOLO standard---integrando moduli di attenzione multi-livello, convoluzioni a kernel variabile o \emph{neck} ipergrafici, come in MOA-YOLO~\citep{huchen2025moa}, LFN-YOLO~\citep{liufms2024} e ULFD-YOLO~\citep{zhanganimals2026}---al fine di migliorare il rilevamento di organismi piccoli e poco contrastati~\citep{zhao2022}. Tuttavia, i confronti disponibili indicano che i modelli \emph{nano} standard sono già  molto competitivi: su Brackish le varianti nano non modificate differiscono di circa $0{,}6$ punti di $\text{mAP}@0.5$~\citep{liufms2024} e in~\citep{zhanganimals2026} un modello ultraleggero personalizzato non migliora la localizzazione rispetto a YOLOv11n; inoltre in~\citep{gasparovic2023}, su modelli di taglia grande, la versione più recente non è la migliore. Inoltre, l'introduzione di operatori non standard complica la conversione verso motori di inferenza accelerati su hardware \emph{edge} (quali ONNX Runtime e NVIDIA TensorRT in precisione FP16) e riduce la riproducibilità  della pipeline.
+
+\subsection{Fragilit\`a dell'associazione temporale e limiti della Re-ID in acqua}
+Nel dominio del \emph{Multi-Object Tracking}, gli algoritmi che integrano reti profonde di \emph{Re-Identification} (Re-ID) per il confronto dell'aspetto visivo, come DeepSORT~\citep{wojke2017deepsort} e StrongSORT~\citep{du2023strongsort}, soffrono di due limitazioni critiche in ambiente marino:
+\begin{enumerate}
+    \item \textbf{Saturazione delle risorse:} l'estrazione di descrittori visivi per ogni \emph{bounding box} candidata riduce la frequenza di elaborazione (in~\citep{zhai2023} da $100\text{ FPS}$ del solo detector a $34\text{ FPS}$ su GPU desktop e $12\text{ FPS}$ su CPU con StrongSORT e MuDeep), il che rende l'architettura meno adatta al funzionamento in tempo reale su nodi \emph{embedded}.
+    \item \textbf{Bassa discriminativit\`a visiva:} a differenza del tracciamento pedonale urbano, gli esemplari appartenenti alla stessa specie ittica presentano livree pressoch\'e identiche e subiscono variazioni continue di colore e contrasto in funzione della profondit\`a, dell'illuminazione artificiale e della torbidit\`a~\citep{ebubytetrack2025} \citep{tian2026fishdet}.
+\end{enumerate}
+D'altra parte, i tracker puramente cinematici come ByteTrack~\citep{zhang2022bytetrack}, pur eliminando il costo della Re-ID, basano la predizione spaziale su un filtro di Kalman a moto lineare: l'ipotesi di linearità  è nota come limite dei metodi basati su Kalman quando l'occlusione si prolunga~\citep{cao2023ocsort}, e in presenza di cambi repentini di direzione dei pesci o di traslazioni della telecamera l'errore di predizione può aumentare, con frammentazione delle tracce e scambi di identità  (\emph{ID Switch}, IDSW)~\citep{aharon2022botsort}. Gli studi analizzati non forniscono però un confronto controllato del beneficio della compensazione del moto in acqua (Sezione~\ref{sec:reporting_results}).
+
+\subsection{Eterogeneit\`a dei protocolli di valutazione e rischio di data leakage}
+Un ulteriore limite trasversale riguarda il rigore con cui i risultati sono riportati (Sezione~\ref{sec:reporting_results}). Tra gli studi con \emph{full-text} verificato, solo uno dichiara uno \emph{split} per video~\citep{ebubytetrack2025}; quattro usano \emph{split} per immagine~\citep{zhao2022} \citep{li2022} \citep{liufms2024} \citep{zhanganimals2026}: poiché i frame adiacenti di una sequenza video subacquea sono fortemente correlati per sfondo, illuminazione e posa degli organismi, tale pratica introduce \emph{data leakage} e può sovrastimare la capacità  di generalizzazione su ambienti mai visti. A ciò si aggiungono l'assenza di metriche bilanciate tra rilevamento e associazione (nessuno dei tre studi di tracking verificati riporta HOTA~\citep{luiten2021hota}; solo uno riporta IDF1~\citep{he2024}) e la mancata caratterizzazione della latenza di coda ($t_{95}$) e dell'impronta di memoria di picco.
+
+% ==============================================================================
+\section{Opportunit\`a di miglioramento per il progetto VisionTrack}\label{sec:opportunita}
+% ==============================================================================
+
+L'analisi delle lacune sopra evidenziate consente di individuare quattro direttrici concrete di miglioramento su cui si fonda la progettazione di \textbf{VisionTrack}:
+
+\begin{itemize}
+    \item \textbf{Pre-processing selettivo e guidato dal task:} anzich\'e inserire filtri di \emph{enhancement} onerosi e sempre attivi, \`e possibile adottare una configurazione base a latenza nulla (delegando la robustezza alle variazioni cromatiche e di luminosita alla \emph{data augmentation} in fase di training, tramite trasformazioni Mosaic e perturbazioni nello spazio HSV) e valutare sperimentalmente l'attivazione condizionata di \textbf{CLAHE} solo negli scenari ad alta torbidit\`a in cui il guadagno di mAP giustifichi la riduzione di throughput.
+    \item \textbf{Selezione empirica di detector nano standard ottimizzabili su edge:} l'impiego di architetture \emph{nano} consolidate e nativamente supportate dagli strumenti di compilazione hardware (\textbf{YOLOv5n}, \textbf{YOLOv8n}, \textbf{YOLO11n}) permette di minimizzare il numero di parametri e i GFLOPs, abilitando la quantizzazione e l'esportazione diretta in formato \textbf{ONNX $\rightarrow$ TensorRT FP16} senza perdere riproducibilit\`a.
+    \item \textbf{Data association leggera e disaccoppiata dalla Re-ID:} la letteratura offre evidenza limitata sul confronto tra ByteTrack~\citep{zhang2022bytetrack} e BoT-SORT~\citep{aharon2022botsort}: a parità  di detector la differenza è marginale in~\citep{he2024}, con un calo di FPS di circa $18\%$ non attribuibile alla sola compensazione del moto. VisionTrack confronta quindi sperimentalmente ByteTrack, BoT-SORT con e senza compensazione del moto globale (\emph{Global Motion Compensation}, GMC), mantenendo l'associazione priva di reti Re-ID pesanti, il cui costo in FPS è documentato in~\citep{zhai2023}.
+    \item \textbf{Validazione anti-leakage e profilazione deterministica:} l'imposizione di uno \emph{split} rigorosamente per sequenza video (\emph{StratifiedGroupKFold} su pi\`u \emph{seed} casuali) e la misura congiunta di accuratezza, stabilit\`a delle identit\`a, latenza al $95^\circ$ percentile ($t_{95}$) e occupazione di memoria permettono di produrre evidenze sperimentali difendibili e direttamente trasferibili al target \emph{embedded}.
+\end{itemize}
+
+% ==============================================================================
+\section{Posizionamento rispetto allo Stato dell'Arte e scelte architetturali}\label{sec:posizionamento_visiontrack}
+% ==============================================================================
+
+Il progetto \textbf{P3AB\_VisionTrack} si posiziona come un ponte ingegneristico tra la ricerca algoritmica sulla visione subacquea e i requisiti di integrazione su veicoli autonomi marini. In termini di maturit\`a tecnologica, il percorso progettuale traguarda il passaggio dal livello \textbf{TRL~2} (formulazione del concetto tecnologico e analisi sistematica dello Stato dell'Arte) al livello \textbf{TRL~4} (sviluppo e validazione in ambiente di laboratorio su workstation mediante dataset pubblici annotati e verifica quantitativa dei KPI), mantenendo fin dalla fase di design tutti i vincoli architetturali necessari al successivo \emph{porting} su scheda \textbf{NVIDIA Jetson TX2} (budget di memoria RAM+GPU $\le 4\text{ GB}$ e frequenza operativa minima $\ge 10\text{ FPS}$, calibrata sul riferimento sperimentale di $9,24\text{ FPS}$ riportato in letteratura per YOLO-UOD su NVIDIA Jetson Nano 2GB~\citep{zhao2022}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    stage/.style={
+        rectangle,
+        rounded corners=4pt,
+        draw=blue!65!black,
+        fill=blue!6,
+        thick,
+        text width=2.7cm,
+        minimum height=2.1cm,
+        align=center,
+        font=\small
+    },
+    sublabel/.style={
+        font=\scriptsize\itshape,
+        text=black!75,
+        align=center,
+        text width=2.7cm
+    },
+    arrow/.style={->, >=stealth, very thick, draw=blue!65!black}
+]
+    % Nodi principali dei 5 stadi
+    \node[stage] (s1) {\textbf{1. Input Stream}\\[4pt]\scriptsize Acquisizione sequenziale frame da dataset annotati (FR-01)};
+    \node[stage] (s2) at (3.4,0) {\textbf{2. Pre-Processing}\\[4pt]\scriptsize Resize, normalizzazione e CLAHE condizionato (FR-02)};
+    \node[stage] (s3) at (6.8,0) {\textbf{3. Detection}\\[4pt]\scriptsize YOLO Nano standard (v5n / v8n / 11n) TensorRT FP16 (FR-03)};
+    \node[stage] (s4) at (10.2,0) {\textbf{4. Tracking}\\[4pt]\scriptsize Data association BoT-SORT (GMC opzionale) / ByteTrack (FR-04)};
+    \node[stage] (s5) at (13.6,0) {\textbf{5. Output \& Eval}\\[4pt]\scriptsize Video annotato, file traiettorie MOT e calcolo KPI (FR-05)};
+
+    % Frecce di flusso
+    \draw[arrow] (s1.east) -- (s2.west);
+    \draw[arrow] (s2.east) -- (s3.west);
+    \draw[arrow] (s3.east) -- (s4.west);
+    \draw[arrow] (s4.east) -- (s5.west);
+
+    % Etichette inferiori di vincolo
+    \node[sublabel] at (0,-1.55) {Split per video\\(no data leakage)};
+    \node[sublabel] at (3.4,-1.55) {Latenza zero default\\o $\Delta\text{FPS} < 10\%$};
+    \node[sublabel] at (6.8,-1.55) {Export ONNX $\rightarrow$\\TensorRT FP16};
+    \node[sublabel] at (10.2,-1.55) {Zero Re-ID pesante\\($\le 20\%$ tempo totale)};
+    \node[sublabel] at (13.6,-1.55) {Metriche COCO +\\TrackEval (HOTA)};
+\end{tikzpicture}%
+}
+\caption{Architettura modulare a cinque stadi della pipeline \textbf{VisionTrack} con mappatura dei requisiti funzionali (\texttt{FR-01}--\texttt{FR-05}) e dei vincoli progettuali.}
+\label{fig:architettura_visiontrack}
+\end{figure}
+
+Come illustrato in Figura~\ref{fig:architettura_visiontrack}, il sistema \`e strutturato secondo una pipeline modulare a cinque stadi completamente disaccoppiati tramite file di configurazione versionati. Sulla base delle matrici di \emph{trade-off} ricavate nel Capitolo~\ref{chap:analisi_letteratura} (Tabelle~\ref{tab:tradeoff_detection} e~\ref{tab:tradeoff_tracking}), la Tabella~\ref{tab:matrice_scelte} riassume le decisioni progettuali adottate per ciascun blocco funzionale, le alternative scartate e i relativi Test Case di verifica.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice delle scelte architetturali di \textbf{VisionTrack} e giustificazione rispetto allo Stato dell'Arte.}
+\label{tab:matrice_scelte}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.8cm} c}
+\toprule
+Blocco & Soluzione adottata & Motivazione tecnica & Alternative scartate & Verifica \\
+\midrule
+Filtraggio & Nessun filtro (default) + CLAHE condizionato & Latenza nulla in condizioni standard; CLAHE \`e l'unico filtro leggero con guadagno documentato ($+2,6\text{ AP}_{50}$) integrabile sotto soglia di latenza. & Enhancement neurale (ASNet) e Retinex HSV: elevato costo GPU ed effetto non isolato~\citep{wang2023enhancement} \citep{zhai2023}. & TC-04 \\
+\addlinespace
+Detection & YOLOv8n (selezionato nel confronto con YOLOv5nu, YOLO11n e YOLO11s; Sez.~\ref{sec:esiti}) & Modelli \emph{nano} standard offrono accuratezza comparabile alle varianti custom~\citep{liufms2024} \citep{zhanganimals2026}, con esportazione ONNX/TensorRT FP16 (da verificare su TX2). & Architetture custom pesanti (es.\ MOA-YOLOv10s) o difficili da riprodurre su hardware \emph{edge}. & TC-01, TC-05 \\
+\addlinespace
+Tracking & BoT-SORT senza GMC (scelto; Sez.~\ref{sec:esiti}); ByteTrack e BoT-SORT con GMC valutati & Evidenza di letteratura limitata~\citep{he2024}: la scelta si basa sul confronto sperimentale su BrackishMOT (HOTA, IDF1, IDSW, tempo del tracker). & DeepSORT e StrongSORT: rete Re-ID onerosa e poco discriminativa tra pesci simili~\citep{zhai2023}. & TC-02, TC-03 \\
+\addlinespace
+Target HW & Profilo vincolato su NVIDIA Jetson TX2 & Il riferimento letterario YOLO-UOD raggiunge $9,24\text{ FPS}$ sul Jetson Nano~\citep{zhao2022}, quindi sotto la soglia di $10\text{ FPS}$ di VisionTrack; che il target $\ge 10\text{ FPS}$ sia realistico su TX2 con TensorRT FP16 è un'ipotesi da verificare (fuori dal perimetro TRL~4). & Esecuzione non vincolata su GPU server ad alto consumo energetico. & TC-05, TC-06 \\
+\addlinespace
+Validazione & Split per video (\emph{StratifiedGroupKFold}) & Previene il \emph{data leakage} temporale tra fotogrammi adiacenti dello stesso video, garantendo stime realistiche di generalizzazione. & Split casuale a livello di singolo frame (\emph{frame-level}). & TC-07 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Valore aggiunto e quadro quantitativo di validazione}\label{sec:valore_aggiunto_kpi}
+% ==============================================================================
+
+Il valore aggiunto specifico di \textbf{VisionTrack} rispetto alla letteratura esistente non risiede nella formulazione di un nuovo operatore convoluzionale isolato, bens\`i nella progettazione di un'architettura \emph{end-to-end} \textbf{modulare, riproducibile e guidata da vincoli misurabili}. Ogni ipotesi progettuale---dall'utilit\`a reale del filtro CLAHE alla convenienza della compensazione del moto globale in BoT-SORT rispetto alla leggerezza di ByteTrack---viene formulata come un esperimento controllato in cui varia una sola componente per volta, con criteri di accettazione fissati \emph{a priori} prima dell'esecuzione dei test.
+
+\subsection{Test Procedure sperimentali}
+Per garantire una valutazione oggettiva e confrontabile dei moduli della pipeline, il protocollo di validazione si articola in quattro \emph{Test Procedure} (\texttt{TP}) standardizzate:
+\begin{itemize}
+    \item \textbf{TP-A (Accuratezza di Detection e Tracking):} valutazione su sequenze video mai viste in fase di addestramento (mediante \emph{split} per video) utilizzando il protocollo standard COCO per il rilevamento (\texttt{mAP@0.5:0.95}, \texttt{mAP@0.5}, $\text{AP}_{\text{small}}$) e il framework TrackEval per il tracciamento (\texttt{HOTA}~\citep{luiten2021hota}, \texttt{IDF1}, \texttt{MOTA}, \texttt{IDSW}).
+    \item \textbf{TP-B (Robustezza a moto camera e torbidit\`a):} stress-test controllato su tre livelli di moto simulato della telecamera (tarati sulle dinamiche reali del dataset DeepSea-MOT) e su tre fasce di visibilit\`a ottica (classificate tramite l'indice subacqueo UCIQE), confrontando le configurazioni con e senza CLAHE e con e senza GMC.
+    \item \textbf{TP-C (Prestazioni computazionali ed esportabilit\`a):} misurazione su hardware dichiarato (CPU, GPU, RAM) con \emph{batch size} unitario ($B=1$), prevedendo $50$ frame di \emph{warm-up} seguiti da $1\,000$ frame misurati. Vengono profilati separatamente i tempi di ogni blocco (pre-processing, inferenza, NMS, tracking), gli FPS complessivi, la latenza al $95^\circ$ percentile ($t_{95}$), il picco di memoria e il confronto tra PyTorch FP32 e TensorRT FP16.
+    \item \textbf{TP-D (Riproducibilit\`a statistica):} esecuzione ripetuta su $5$ \emph{fold} (\emph{StratifiedGroupKFold} per video) e $3$ \emph{seed} indipendenti con calcolo di media e deviazione standard, affiancata dalla replica indipendente degli script di valutazione da parte di un diverso membro del team.
+\end{itemize}
+
+\subsection{Key Performance Indicators e Test Case}
+La Tabella~\ref{tab:kpi_visiontrack} definisce i dieci \emph{Key Performance Indicators} (\texttt{KPI-01}--\texttt{KPI-10}) che traducono i requisiti funzionali e non funzionali del sistema in soglie quantitative verificabili, mentre la Tabella~\ref{tab:testcase_visiontrack} associa ciascun KPI ai corrispondenti \emph{Test Case} (\texttt{TC-01}--\texttt{TC-09}) e ai ruoli responsabili all'interno del gruppo di lavoro.
+
+\begin{table}[htbp]
+\centering
+\caption{Definizione dei Key Performance Indicators (\texttt{KPI}) quantitativi del progetto \textbf{VisionTrack}.}
+\label{tab:kpi_visiontrack}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l l >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X}
+\toprule
+ID & Ambito & Metrica principale & Metriche di supporto & Criterio di accettazione \\
+\midrule
+KPI-01 & Detection & \texttt{mAP@0.5:0.95} & \texttt{mAP@0.5}, $\text{AP}_{\text{small}}$, Precision, Recall, F1 & $\texttt{mAP@0.5} \ge 0,70$ e $\texttt{mAP@0.5:0.95} \ge 0,40$; scelta del modello \emph{nano} migliore (o pi\`u leggero a pari merito entro $1\sigma$). \\
+\addlinespace
+KPI-02 & Tracking & \texttt{HOTA} & \texttt{DetA}, \texttt{AssA}, \texttt{IDF1}, \texttt{MOTA}, \texttt{IDSW} & $\texttt{HOTA} \ge 0,40$; configurazione ottimizzata superiore al default oltre una deviazione standard ($> 1\sigma$). \\
+\addlinespace
+KPI-03 & Robustezza moto & Calo di \texttt{IDF1} & $\Delta\texttt{HOTA}$, \texttt{IDSW} ogni $1\,000$ oggetti & Calo $\le 10\%$ (moto lieve), $\le 20\%$ (medio), $\le 30\%$ (forte); adozione BoT-SORT se riduce \texttt{IDSW} con penalit\`a latenza $< 25\%$. \\
+\addlinespace
+KPI-04 & Robustezza torbidit\`a & $\Delta\texttt{mAP}$ (alta vs.\ bassa visibilit\`a) & \texttt{mAP} con e senza CLAHE & Calo $\le 20\%$; adozione CLAHE solo se il guadagno di \texttt{mAP} supera $1\sigma$ e il calo di FPS \`e $< 10\%$. \\
+\addlinespace
+KPI-05 & Velocit\`a & FPS pipeline ($B=1$) & PyTorch FP32 vs.\ TensorRT FP16; tempi per blocco & Tempo del tracker $\le 20\%$ del tempo totale di pipeline; throughput $\ge 10\text{ FPS}$ su profilo target. \\
+\addlinespace
+KPI-06 & Latenza & $t_{95}$ ($95^\circ$ perc.) & Latenza media, tempi per singolo blocco & Stabilit\`a temporale: $t_{95} \le 1,5 \times \text{latenza media}$. \\
+\addlinespace
+KPI-07 & Impronta & Picco memoria (RAM + VRAM) & Parametri (M), GFLOPs, peso modello (MB) & Picco complessivo $\le 4\text{ GB}$ ($\le 50\%$ della memoria disponibile su NVIDIA Jetson TX2). \\
+\addlinespace
+KPI-08 & Riproducibilit\`a & $\sigma(\texttt{mAP})$ su $3$ \emph{seed} & $\sigma$ su $5$ \emph{fold} per video & Deviazione standard $\sigma \le 1,0$ punto percentuale e replica indipendente coerente. \\
+\addlinespace
+KPI-09 & End-to-End & Video completati senza errori & File MOT valido, video annotato & $3$ video mai visti completati su $3$ in esecuzione autonoma senza interventi manuali. \\
+\addlinespace
+KPI-10 & Esportabilit\`a & Export ONNX $\rightarrow$ TensorRT FP16 & $\Delta\texttt{mAP}$ tra PyTorch FP32 e TensorRT FP16 & Esportazione completata con successo e perdita di accuratezza $\Delta\texttt{mAP} \le 0,5$ punti. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice dei Test Case (\texttt{TC-01}--\texttt{TC-09}), procedure associate e responsabilit\`a di verifica.}
+\label{tab:testcase_visiontrack}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l c c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
+\toprule
+Test Case & KPI & Procedura & Criterio di superamento & Responsabile \\
+\midrule
+TC-01 & KPI-01 & TP-A & Miglior \texttt{mAP@0.5:0.95} tra YOLOv5n, YOLOv8n e YOLO11n; a pari merito, vince il modello pi\`u leggero. & CV \& AI Engineer \\
+\addlinespace
+TC-02 & KPI-02 & TP-A & \texttt{HOTA} e \texttt{IDF1} della configurazione ottimizzata superiori al default oltre $1\sigma$ (con $\texttt{HOTA} \ge 0,40$). & Validation Engineer \\
+\addlinespace
+TC-03 & KPI-03 & TP-B & Adozione di BoT-SORT se riduce gli \texttt{IDSW} rispetto a ByteTrack con incremento di latenza $< 25\%$. & Validation Engineer \\
+\addlinespace
+TC-04 & KPI-04 & TP-B & Adozione di CLAHE se migliora la \texttt{mAP} in validazione oltre $1\sigma$ riducendo gli FPS di meno del $10\%$. & CV \& AI Engineer \\
+\addlinespace
+TC-05 & KPI-05, KPI-06 & TP-C & Peso computazionale del tracker $\le 20\%$ del tempo totale e latenza di coda $t_{95} \le 1,5 \times \text{media}$. & Software Integration Eng. \\
+\addlinespace
+TC-06 & KPI-07 & TP-C & Picco di occupazione memoria (RAM + VRAM) $\le 4\text{ GB}$ durante l'intera esecuzione. & Software Integration Eng. \\
+\addlinespace
+TC-07 & KPI-08 & TP-D & Deviazione standard $\sigma \le 1,0$ punto su $3$ \emph{seed} e $5$ \emph{fold}; riproduzione indipendente verificata. & Validation Engineer \\
+\addlinespace
+TC-08 & KPI-09 & Demo & Elaborazione completa di $3$ video mai visti su $3$ con generazione automatica di video e tracce MOT. & Software Integration Eng. \\
+\addlinespace
+TC-09 & KPI-10 & TP-C & Conversione ONNX $\rightarrow$ TensorRT FP16 eseguita senza errori e calo di \texttt{mAP} $\le 0,5$ punti. & Software Integration Eng. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Riscontro con i risultati sperimentali intermedi}\label{sec:esiti}
+
+Alla data della presentazione intermedia (3 dicembre 2026) sono disponibili i primi risultati sperimentali, ottenuti in un perimetro \emph{offline} e \emph{software-only} (TRL~4) su BrackishMOT con \emph{split} per video (64 video di training, 15 di validazione, 19 di test) e test fuori dominio su DeepSea-MOT. Il dettaglio è nel \emph{Technical Report}; qui si confrontano i risultati con le ipotesi emerse dalla letteratura.
+
+\begin{table}[htbp]
+\centering
+\caption{Confronto tra architetture di detection (protocollo identico su 3 \emph{seed}).}
+\label{tab:esiti_detection}
+\small
+\begin{tabular}{l r r r l}
+\toprule
+\textbf{Modello} & \textbf{Parametri} & \textbf{mAP@0.5:0.95} & \textbf{mAP@0.5} & \textbf{Esito} \\
+\midrule
+YOLOv8n & $\approx 3{,}2$ M & $0{,}385 \pm 0{,}012$ & $0{,}654$ & Selezionato \\
+YOLO11n & $\approx 2{,}6$ M & $0{,}363 \pm 0{,}010$ & $0{,}615$ & Non selezionato \\
+YOLOv5nu & $\approx 2{,}7$ M & $0{,}361 \pm 0{,}004$ & $0{,}612$ & Non selezionato \\
+YOLO11s & $\approx 9{,}4$ M & $0{,}377 \pm 0{,}021$ & $0{,}626$ & Non selezionato \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Confronto tra tracker su BrackishMOT con moto simulato tarato su DeepSea-MOT.}
+\label{tab:esiti_tracker}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Tracker} & \textbf{HOTA} & \textbf{IDF1} & \textbf{ID switch} & \textbf{Tempo del tracker} \\
+\midrule
+ByteTrack & $0{,}503$ & $0{,}624$ & $14{,}0$ & $0{,}9$ ms \\
+BoT-SORT con compensazione (GMC) & $0{,}559$ & $0{,}686$ & $10{,}7$ & $15$--$17$ ms \\
+BoT-SORT senza compensazione & $0{,}560$ & $0{,}679$ & $9{,}4$ & $0{,}85$ ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{IDF1 di BoT-SORT per livello di moto simulato della camera. Le variazioni sono calcolate rispetto al livello senza moto di ciascuna configurazione.}
+\label{tab:esiti_moto}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Livello di moto} & \textbf{Senza GMC} & \textbf{Variazione} & \textbf{Con GMC} & \textbf{Variazione} \\
+\midrule
+Nessuno (0 px/frame) & $0{,}679$ & rif. & $0{,}686$ & rif. \\
+Lieve ($\approx 3$ px/frame, $0{,}15\%$) & $0{,}712$ & $+4{,}9\%$ & $0{,}699$ & $+1{,}9\%$ \\
+Medio ($\approx 6$ px/frame, $0{,}29\%$) & $0{,}675$ & $-0{,}6\%$ & $0{,}696$ & $+1{,}5\%$ \\
+Forte ($\approx 39$ px/frame, $2{,}05\%$) & $0{,}228$ & $-66{,}4\%$ & $0{,}619$ & $-9{,}8\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Esito dei KPI di detection e di sistema (stato al 3 dicembre 2026).}
+\label{tab:esiti_kpi}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l}
+\toprule
+KPI & Soglia & Risultato misurato & Esito \\
+\midrule
+KPI-01 & $\text{mAP}@0.5{:}0.95 \ge 0{,}40$; $\text{mAP}@0.5 \ge 0{,}70$ & $0{,}367$; $0{,}644$ & Non raggiunto \\
+KPI-04 & Calo $\le 20\%$ & $13{,}3\%$ & Rispettato \\
+KPI-05/06 & $\ge 10$ FPS; $t_{95} \le 100$ ms & $154$ FPS; $t_{95} = 7{,}0$ ms & Rispettato \\
+KPI-07 & $\le 4{,}0$ GB & $0{,}78$ GB GPU; $3{,}64$ GB RAM \DACOMPILARE{la somma è 4,42 GB: verificare la definizione di picco RAM+VRAM} & Da verificare \\
+KPI-08 & $\sigma \le 1{,}0$ pt & $0{,}6$ pt sul test & Rispettato \\
+KPI-10 & Calo di mAP $\le 0{,}5$ pt & $-0{,}16$ pt & Rispettato \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Il confronto con le ipotesi della letteratura porta a quattro osservazioni.
+
+\paragraph{Detector.} I quattro modelli confrontati si collocano in un intervallo di $0{,}024$ di $\text{mAP}@0.5{:}0.95$, con deviazioni standard fino a $0{,}021$. È coerente con la letteratura, in cui le varianti \emph{nano} standard differiscono di poco \citep{liufms2024} \citep{zhanganimals2026}. YOLOv8n è selezionato perché ha il valore medio più alto e, a pari merito entro $1\sigma$ con YOLO11s, il numero minore di parametri, come previsto dal criterio di KPI-01.
+
+\paragraph{Livello assoluto delle metriche.} Il $\text{mAP}@0.5$ misurato sul test per video ($0{,}644$) è molto inferiore ai $96$--$97\%$ riportati da LFN-YOLO su Brackish con \emph{split} casuale per immagine \citep{liufms2024}. Il confronto non è diretto, perché cambiano la valutazione filtrata e la mAP ufficiale a sei classi, le annotazioni e la risoluzione, ma è coerente con l'ipotesi che lo \emph{split} per immagine sovrastimi le prestazioni (Sezione~\ref{sec:reporting_results}). Il KPI-01 non è raggiunto e il detector resta quindi un punto da migliorare.
+
+\paragraph{Tracker.} A differenza di \citep{he2024}, dove BoT-SORT e ByteTrack differiscono di poco, nei dati di VisionTrack BoT-SORT è nettamente migliore di ByteTrack (HOTA $0{,}560$ contro $0{,}503$; ID switch $9{,}4$ contro $14{,}0$). I contesti sono però diversi (dataset, detector, moto simulato). Quanto alla compensazione del moto, senza moto camera non porta beneficio (HOTA $0{,}559$ contro $0{,}560$) e costa molto: $15$--$17$ ms contro $0{,}85$ ms per frame, coerente con il costo osservato in letteratura.
+
+\paragraph{Moto della camera.} Con moto forte la configurazione senza GMC crolla (IDF1 $0{,}228$, $-66{,}4\%$, contro la soglia $\le 30\%$ di KPI-03), mentre con GMC il calo è del $9{,}8\%$. La scelta di BoT-SORT senza compensazione è quindi adeguata per camera fissa o moto lieve--medio, mentre per piattaforme mobili con moto forte resta da decidere se attivare la compensazione in modo condizionale, come ipotizzato nelle opportunità  della Sezione~\ref{sec:opportunita}.
+
+Questi risultati sono ottenuti su workstation e con moto simulato: la verifica su NVIDIA Jetson TX2 non rientra nel perimetro TRL~4 e resta un passo successivo.
+
+Il quadro metodologico e architetturale delineato in questo capitolo costituisce il riferimento operativo per le successive fasi di implementazione e sperimentazione del progetto \textbf{VisionTrack}. Ancorando ogni scelta algoritmica a soglie quantitative predefinite e a protocolli di validazione privi di \emph{data leakage}, il sistema punta a colmare il divario tra l'accuratezza dei modelli di \emph{deep learning} e i rigorosi vincoli di latenza, memoria e riproducibilit\`a richiesti dalle piattaforme robotiche subacquee autonome. Il dettaglio completo delle stringhe di interrogazione utilizzate nei database bibliografici per costruire la base conoscitiva di questa analisi \`e riportato nell'Appendice~\ref{app:query}.
