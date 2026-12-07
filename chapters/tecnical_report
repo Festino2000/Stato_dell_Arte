@@ -1,0 +1,86 @@
+\section{Riscontro con i risultati sperimentali intermedi}\label{sec:esiti}
+
+Alla data della presentazione intermedia (3 dicembre 2026) sono disponibili i primi risultati sperimentali, ottenuti in un perimetro \emph{offline} e \emph{software-only} (TRL~4) su BrackishMOT con \emph{split} per video (64 video di training, 15 di validazione, 19 di test) e test fuori dominio su DeepSea-MOT. Il dettaglio è nel \emph{Technical Report}; qui si confrontano i risultati con le ipotesi emerse dalla letteratura.
+
+\begin{table}[htbp]
+\centering
+\caption{Confronto tra architetture di detection (protocollo identico su 3 \emph{seed}).}
+\label{tab:esiti_detection}
+\small
+\begin{tabular}{l r r r l}
+\toprule
+\textbf{Modello} & \textbf{Parametri} & \textbf{mAP@0.5:0.95} & \textbf{mAP@0.5} & \textbf{Esito} \\
+\midrule
+YOLOv8n & $\approx 3{,}2$ M & $0{,}385 \pm 0{,}012$ & $0{,}654$ & Selezionato \\
+YOLO11n & $\approx 2{,}6$ M & $0{,}363 \pm 0{,}010$ & $0{,}615$ & Non selezionato \\
+YOLOv5nu & $\approx 2{,}7$ M & $0{,}361 \pm 0{,}004$ & $0{,}612$ & Non selezionato \\
+YOLO11s & $\approx 9{,}4$ M & $0{,}377 \pm 0{,}021$ & $0{,}626$ & Non selezionato \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Confronto tra tracker su BrackishMOT con moto simulato tarato su DeepSea-MOT.}
+\label{tab:esiti_tracker}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Tracker} & \textbf{HOTA} & \textbf{IDF1} & \textbf{ID switch} & \textbf{Tempo del tracker} \\
+\midrule
+ByteTrack & $0{,}503$ & $0{,}624$ & $14{,}0$ & $0{,}9$ ms \\
+BoT-SORT con compensazione (GMC) & $0{,}559$ & $0{,}686$ & $10{,}7$ & $15$--$17$ ms \\
+BoT-SORT senza compensazione & $0{,}560$ & $0{,}679$ & $9{,}4$ & $0{,}85$ ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{IDF1 di BoT-SORT per livello di moto simulato della camera. Le variazioni sono calcolate rispetto al livello senza moto di ciascuna configurazione.}
+\label{tab:esiti_moto}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Livello di moto} & \textbf{Senza GMC} & \textbf{Variazione} & \textbf{Con GMC} & \textbf{Variazione} \\
+\midrule
+Nessuno (0 px/frame) & $0{,}679$ & rif. & $0{,}686$ & rif. \\
+Lieve ($\approx 3$ px/frame, $0{,}15\%$) & $0{,}712$ & $+4{,}9\%$ & $0{,}699$ & $+1{,}9\%$ \\
+Medio ($\approx 6$ px/frame, $0{,}29\%$) & $0{,}675$ & $-0{,}6\%$ & $0{,}696$ & $+1{,}5\%$ \\
+Forte ($\approx 39$ px/frame, $2{,}05\%$) & $0{,}228$ & $-66{,}4\%$ & $0{,}619$ & $-9{,}8\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Esito dei KPI di detection e di sistema (stato al 3 dicembre 2026).}
+\label{tab:esiti_kpi}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l}
+\toprule
+KPI & Soglia & Risultato misurato & Esito \\
+\midrule
+KPI-01 & $\text{mAP}@0.5{:}0.95 \ge 0{,}40$; $\text{mAP}@0.5 \ge 0{,}70$ & $0{,}367$; $0{,}644$ & Non raggiunto \\
+KPI-04 & Calo $\le 20\%$ & $13{,}3\%$ & Rispettato \\
+KPI-05/06 & $\ge 10$ FPS; $t_{95} \le 100$ ms & $154$ FPS; $t_{95} = 7{,}0$ ms & Rispettato \\
+KPI-07 & $\le 4{,}0$ GB & $0{,}78$ GB GPU; $3{,}64$ GB RAM \DACOMPILARE{la somma è 4,42 GB: verificare la definizione di picco RAM+VRAM} & Da verificare \\
+KPI-08 & $\sigma \le 1{,}0$ pt & $0{,}6$ pt sul test & Rispettato \\
+KPI-10 & Calo di mAP $\le 0{,}5$ pt & $-0{,}16$ pt & Rispettato \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Il confronto con le ipotesi della letteratura porta a quattro osservazioni.
+
+\paragraph{Detector.} I quattro modelli confrontati si collocano in un intervallo di $0{,}024$ di $\text{mAP}@0.5{:}0.95$, con deviazioni standard fino a $0{,}021$. È coerente con la letteratura, in cui le varianti \emph{nano} standard differiscono di poco \citep{liufms2024} \citep{zhanganimals2026}. YOLOv8n è selezionato perché ha il valore medio più alto e, a pari merito entro $1\sigma$ con YOLO11s, il numero minore di parametri, come previsto dal criterio di KPI-01.
+
+\paragraph{Livello assoluto delle metriche.} Il $\text{mAP}@0.5$ misurato sul test per video ($0{,}644$) è molto inferiore ai $96$--$97\%$ riportati da LFN-YOLO su Brackish con \emph{split} casuale per immagine \citep{liufms2024}. Il confronto non è diretto, perché cambiano la valutazione filtrata e la mAP ufficiale a sei classi, le annotazioni e la risoluzione, ma è coerente con l'ipotesi che lo \emph{split} per immagine sovrastimi le prestazioni (Sezione~\ref{sec:reporting_results}). Il KPI-01 non è raggiunto e il detector resta quindi un punto da migliorare.
+
+\paragraph{Tracker.} A differenza di \citep{he2024}, dove BoT-SORT e ByteTrack differiscono di poco, nei dati di VisionTrack BoT-SORT è nettamente migliore di ByteTrack (HOTA $0{,}560$ contro $0{,}503$; ID switch $9{,}4$ contro $14{,}0$). I contesti sono però diversi (dataset, detector, moto simulato). Quanto alla compensazione del moto, senza moto camera non porta beneficio (HOTA $0{,}559$ contro $0{,}560$) e costa molto: $15$--$17$ ms contro $0{,}85$ ms per frame, coerente con il costo osservato in letteratura.
+
+\paragraph{Moto della camera.} Con moto forte la configurazione senza GMC crolla (IDF1 $0{,}228$, $-66{,}4\%$, contro la soglia $\le 30\%$ di KPI-03), mentre con GMC il calo è del $9{,}8\%$. La scelta di BoT-SORT senza compensazione è quindi adeguata per camera fissa o moto lieve--medio, mentre per piattaforme mobili con moto forte resta da decidere se attivare la compensazione in modo condizionale, come ipotizzato nelle opportunità  della Sezione~\ref{sec:opportunita}.
+
+Questi risultati sono ottenuti su workstation e con moto simulato: la verifica su NVIDIA Jetson TX2 non rientra nel perimetro TRL~4 e resta un passo successivo.
+
+Il quadro metodologico e architetturale delineato in questo capitolo costituisce il riferimento operativo per le successive fasi di implementazione e sperimentazione del progetto \textbf{VisionTrack}. Ancorando ogni scelta algoritmica a soglie quantitative predefinite e a protocolli di validazione privi di \emph{data leakage}, il sistema punta a colmare il divario tra l'accuratezza dei modelli di \emph{deep learning} e i rigorosi vincoli di latenza, memoria e riproducibilit\`a richiesti dalle piattaforme robotiche subacquee autonome. Il dettaglio completo delle stringhe di interrogazione utilizzate nei database bibliografici per costruire la base conoscitiva di questa analisi \`e riportato nell'Appendice~\ref{app:query}.
