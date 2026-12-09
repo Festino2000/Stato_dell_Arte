@@ -14,7 +14,7 @@
 \contentsline {section}{\numberline {2.4}Criteri di Inclusione ed Esclusione}{7}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Procedura di screening ed estrazione dei dati}{8}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Valutazione della completezza del \emph {reporting}}{8}{subsection.2.5.1}%
-\contentsline {section}{\numberline {2.6}Processo di Selezione e Diagramma di Flusso PRISMA 2020}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.6}Processo di Selezione e Diagramma di Flusso PRISMA 2020}{8}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Limiti della revisione}{9}{section.2.7}%
 \contentsline {chapter}{\numberline {3}Sintesi dei Principali Risultati e Analisi della Letteratura}{11}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Architettura Generale delle Pipeline di Visione Subacquea}{11}{section.3.1}%
@@ -42,15 +42,15 @@
 \contentsline {section}{\numberline {4.4}Valore aggiunto e impatto nel colmare i limiti}{24}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Test Procedure sperimentali}{25}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Key Performance Indicators e Test Case}{25}{subsection.4.4.2}%
-\contentsline {chapter}{\numberline {A}Stringhe di Ricerca Bibliografica}{28}{chapter.A}%
-\contentsline {section}{\numberline {A.1}Scopus}{28}{section.A.1}%
+\contentsline {chapter}{\numberline {A}Stringhe di Ricerca Bibliografica}{28}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Scopus}{28}{appendix.A.1}%
 \contentsline {paragraph}{Query Q-DET-1 (Object Detection subacquea, dal 2022)}{28}{section*.17}%
 \contentsline {paragraph}{Query Q-DET-3 (Object Detection su piattaforme NVIDIA Jetson)}{29}{section*.18}%
 \contentsline {paragraph}{Query Q-TRK-1 (Multi-Object Tracking subacqueo, dal 2022)}{29}{section*.19}%
-\contentsline {section}{\numberline {A.2}IEEE Xplore}{29}{section.A.2}%
+\contentsline {section}{\numberline {A.2}IEEE Xplore}{29}{appendix.A.2}%
 \contentsline {paragraph}{Query Q-DET-2 (Detection e Tracking su metadati completi)}{29}{section*.20}%
 \contentsline {paragraph}{Query Q-TRK-2 (Pipeline congiunta Detection e Multi-Object Tracking)}{29}{section*.21}%
-\contentsline {section}{\numberline {A.3}Web of Science Core Collection}{30}{section.A.3}%
+\contentsline {section}{\numberline {A.3}Web of Science Core Collection}{30}{appendix.A.3}%
 \contentsline {paragraph}{Query Q-TRK-3 (Multi-Object Tracking e metriche quantitative)}{30}{section*.22}%
 \contentsline {paragraph}{Query Q-DET-4 (Object Detection subacquea su Web of Science: da eseguire)}{30}{section*.23}%
 \contentsline {chapter}{Bibliografia}{31}{section*.24}%
