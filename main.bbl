@@ -1,4 +1,4 @@
-\begin{thebibliography}{30}
+\begin{thebibliography}{32}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -229,10 +229,23 @@ Mahbub~M. Nabi, Ibrahim~A. Ebu, John~E. Ball, et~al.
 \newblock In \emph{Proceedings of SPIE -- Ocean Sensing and Monitoring XVIII},
   2026.
 
-\bibitem[Li et~al.(2025)]{lis2025imm}
+\bibitem[Li et~al.(2025{\natexlab{a}})]{lis2025imm}
 Shuo Li et~al.
 \newblock Multi-fish tracking in underwater environments via interacting
   multiple model kalman filtering.
-\newblock \emph{Fishes}, 2025.
+\newblock \emph{Fishes}, 2025{\natexlab{a}}.
+
+\bibitem[Li et~al.(2025{\natexlab{b}})Li, Tan, Deng, Zhou, and
+  Zhu]{liy2025ofptrack}
+Yuxiang Li, Hequn Tan, Yuxuan Deng, Dianzhuo Zhou, and Ming Zhu.
+\newblock Hypoxia monitoring of fish in intensive aquaculture based on
+  underwater multi-target tracking.
+\newblock \emph{Computers and Electronics in Agriculture}, 2025{\natexlab{b}}.
+
+\bibitem[Lurbur et~al.(2026)Lurbur, Wilson, and Yochum]{lurbur2026bycatch}
+Moses Lurbur, Katherine~C. Wilson, and No{\"e}lle Yochum.
+\newblock Towards automated bycatch monitoring: Optimizing and evaluating
+  multi-object tracking of salmon in pollock trawls.
+\newblock \emph{Ecological Informatics}, 2026.
 
 \end{thebibliography}
