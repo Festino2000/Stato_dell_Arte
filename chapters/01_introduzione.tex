@@ -27,7 +27,13 @@ Nonostante i rapidi progressi ottenuti dai modelli di visione artificiale in sce
 
 Sul tema esistono già  rassegne di qualità, ma con focus diversi da quello di VisionTrack. \citep{jian2021} passano in rassegna l'elaborazione e l'analisi delle immagini subacquee; \citep{xu2023review} propongono una revisione sistematica dell'\emph{object detection} subacqueo basata su \emph{deep learning} e mostrano, con esperimenti, che tra miglioramento dell'immagine e accuratezza del rilevamento non esiste una correlazione positiva stretta, e che il \emph{domain shift} introdotto dall'\emph{enhancement} non può essere ignorato; \citep{terven2023yolo} e \citep{zou2023survey} ricostruiscono l'evoluzione dei rilevatori (da YOLOv1 a YOLOv8 e YOLO-NAS e, rispettivamente, venti anni di \emph{object detection}), ma in un dominio generale, senza considerare le condizioni subacquee. Sul fronte dei dati, iniziative come FathomNet \citep{katija2022fathomnet} aggregano immagini annotate da esperti per addestrare modelli di visione per l'oceano.
 
-Dai lavori considerati emergono dunque tre aspetti poco trattati in modo congiunto: (i) la lettura \emph{insieme} di detection e \emph{multi-object tracking} come pipeline unica; (ii) i vincoli di esecuzione su schede \emph{embedded} di classe Jetson valutati sull'intera pipeline e non sul solo rilevatore; (iii) il rigore del protocollo di valutazione (tipo di \emph{split}, metriche riportate, hardware dichiarato). Questa rassegna si propone di colmare tale lacuna nel perimetro di VisionTrack.
+Dai lavori considerati emergono dunque tre aspetti poco trattati in modo congiunto:
+\begin{enumerate}
+    \item la lettura \emph{insieme} di detection e \emph{multi-object tracking} come pipeline unica;
+    \item i vincoli di esecuzione su schede \emph{embedded} di classe Jetson valutati sull'intera pipeline e non sul solo rilevatore;
+    \item il rigore del protocollo di valutazione (tipo di \emph{split}, metriche riportate, hardware dichiarato).
+\end{enumerate}
+Questa rassegna si propone di colmare tale lacuna nel perimetro di VisionTrack.
 
 \section{Tipo di revisione e domande di ricerca}
 \label{sec:rq}
