@@ -84,7 +84,7 @@ Q-DET-4 & Web of Science (Core Coll.) & Detection & articoli e atti, 2022--2026 
 \section{Criteri di Inclusione ed Esclusione}
 \label{sec:criteri_selezione}
 
-I record estratti dalle tre banche dati sono stati esportati in formato strutturato (\texttt{.csv} e \texttt{.txt}), uniti in un archivio unico e sottoposti a deduplicazione automatica e manuale tramite identificativo DOI e titolo. La selezione dei documenti rilevanti è stata quindi eseguita su due livelli sequenziali (screening di titolo/abstract e lettura integrale del \emph{full-text}) applicando i seguenti \textbf{criteri di inclusione} (IC):
+I record estratti dalle tre banche dati sono stati esportati in formato strutturato (\texttt{.csv} e \texttt{.txt}), uniti in un archivio unico e sottoposti a deduplicazione automatica e manuale tramite identificativo DOI e titolo. Lo screening consiste nell'applicazione dei \textbf{criteri di inclusione} (IC) e \textbf{esclusione} (EC) descritti di seguito. I documenti sono stati valutati inizialmente su titolo e abstract e, in caso di potenziale pertinenza, sul \emph{full-text}.
 
 \begin{itemize}
     \item \textbf{IC1 (Dominio ottico subacqueo):} studi basati su immagini o sequenze video acquisite nello spettro visibile in ambiente marino, costiero, oceanico o di acquacoltura (da stazioni fisse, ROV o AUV);
@@ -94,7 +94,7 @@ I record estratti dalle tre banche dati sono stati esportati in formato struttur
     \item \textbf{IC5 (Lingua e sede editoriale):} articoli sottoposti a \emph{peer-review} pubblicati in lingua inglese.
 \end{itemize}
 
-Sono stati invece scartati secondo logica booleana \texttt{OR} i documenti che soddisfacevano almeno uno dei seguenti \textbf{criteri di esclusione} (EC):
+Sono stati invece esclusi i documenti che soddisfacevano almeno uno dei seguenti \textbf{criteri di esclusione} (EC):
 
 \begin{itemize}
     \item \textbf{EC1 (Sensori non ottici):} studi basati esclusivamente su sonar multibeam/side-scan, radar, LiDAR, immagini termiche o telerilevamento satellitare/aereo;
@@ -103,14 +103,7 @@ Sono stati invece scartati secondo logica booleana \texttt{OR} i documenti che s
     \item \textbf{EC4 (Tipologia documentale o carenza di dati):} duplicati tra database, capitoli di libro, articoli privi di \emph{full-text} accessibile o studi in cui manchino dettagli essenziali sul protocollo sperimentale (dataset, metrica o piattaforma hardware). Le \emph{review} secondarie sono state escluse dalla sintesi quantitativa e impiegate solo per l'inquadramento teorico.
 \end{itemize}
 
-Per ciascuno studio incluso nella sintesi finale sono stati estratti sistematicamente metadati omogenei: architetture di detection e tracking adottate, eventuali filtri di pre-processing, dataset e numero di classi, modalità di partizionamento dei dati (\emph{split} per frame o per video), metriche di accuratezza e prestazioni computazionali (FPS, parametri, GFLOPs e piattaforma hardware utilizzata).
-
-\section{Procedura di screening ed estrazione dei dati}
-\label{sec:screening}
-
-Lo screening è articolato in tre passi (titolo, abstract, \emph{full-text}). La procedura prevista dal protocollo è lo screening indipendente e in cieco da parte di due revisori (\emph{CV \& AI Engineer} e \emph{Validation Engineer}), con risoluzione dei conflitti da parte di un terzo revisore (\emph{Project Manager}); l'accordo tra revisori è misurato con il coefficiente $\kappa$ di Cohen, già impiegato dal gruppo nell'audit della visibilità dei dataset.
-
-Per ogni studio incluso è stata compilata una griglia di estrazione con una colonna per ciascuna domanda di ricerca: RQ1 $\rightarrow$ architettura, modifiche, dataset, metriche di detection; RQ2 $\rightarrow$ tracker, detector associato, metriche di tracking; RQ3 $\rightarrow$ hardware e velocità dichiarati; RQ4 $\rightarrow$ tipo di \emph{split}, test indipendente, metriche riportate. I dati sono trascritti \emph{come riportati dallo studio}, senza conversioni; quando un dato non è presente si scrive \nr\ (non riportato), senza inventarlo né lasciare la cella vuota. Un dato mancante è esso stesso un risultato della revisione.
+Per ogni studio incluso nella sintesi finale sono stati estratti metadati omogenei: architetture di detection e tracking adottate, eventuali filtri di pre-processing, dataset e numero di classi, modalità di partizionamento dei dati (\emph{split} per frame o per video), metriche di accuratezza e prestazioni computazionali (FPS, parametri, GFLOPs e piattaforma hardware utilizzata). La griglia di estrazione è stata organizzata per domanda di ricerca: RQ1 comprende architettura, modifiche, dataset e metriche di detection; RQ2 tracker, detector associato e metriche di tracking; RQ3 hardware e velocità dichiarati; RQ4 tipo di \emph{split}, test indipendente e metriche riportate. I dati sono trascritti \emph{come riportati dallo studio}, senza conversioni; quando un dato non è presente si scrive \nr\ (non riportato).
 
 \subsection{Valutazione della completezza del \emph{reporting}}
 \label{sec:reporting_quality}
@@ -200,4 +193,4 @@ A valle dell'analisi di questi \textbf{120 record} per rilevanza sono stati sele
 \section{Limiti della revisione}
 \label{sec:limiti_review}
 
-La revisione ha limiti che vanno dichiarati. (i) Sono state interrogate tre banche dati generaliste; non sono state usate banche dati disciplinari come Compendex o ACM Digital Library, che per l'ingegneria sarebbero una terza fonte utile. (ii) La finestra temporale (dal 2022) e la sola lingua inglese possono escludere lavori precedenti o non anglofoni, parzialmente compensati dai riferimenti fondazionali di contesto. (iii) La letteratura grigia (rapporti tecnici, tesi) è esclusa. (iv) Il numero di articoli selezionati è ridotto e molti hanno dataset diversi, quindi i confronti numerici tra studi sono indicativi e non costituiscono una graduatoria. (v) Una quota degli articoli è stata valutata a livello di \emph{abstract} (6 su 15) o senza verifica integrale del \emph{full-text} per tutti i dettagli sperimentali. (vi) Lo screening dipende dal numero di revisori e dal loro accordo (Sezione~\ref{sec:screening}). (vii) Il rischio di \emph{publication bias} è presente perché gli studi tendono a riportare i risultati migliori.
+La revisione ha limiti che vanno dichiarati. (i) Sono state interrogate tre banche dati generaliste; non sono state usate banche dati disciplinari come Compendex o ACM Digital Library, che per l'ingegneria sarebbero una terza fonte utile. (ii) La finestra temporale (dal 2022) e la sola lingua inglese possono escludere lavori precedenti o non anglofoni, parzialmente compensati dai riferimenti fondazionali di contesto. (iii) La letteratura grigia (rapporti tecnici, tesi) è esclusa. (iv) Il numero di articoli selezionati è ridotto e molti hanno dataset diversi, quindi i confronti numerici tra studi sono indicativi e non costituiscono una graduatoria. (v) Una quota degli articoli è stata valutata a livello di \emph{abstract} (6 su 15) o senza verifica integrale del \emph{full-text} per tutti i dettagli sperimentali. (vi) Il rischio di \emph{publication bias} è presente perché gli studi tendono a riportare i risultati migliori.
