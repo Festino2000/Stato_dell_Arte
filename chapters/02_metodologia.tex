@@ -18,9 +18,9 @@ La ricerca sistematica è stata eseguita nel mese di \textbf{novembre 2026} (est
     \item \textbf{Web of Science (WoS Core Collection)}: impiegato per consolidare la copertura su riviste indicizzate ad alto impatto nei domini dell'acquacoltura, dell'ecologia marina e del \emph{Deep Learning}.
 \end{itemize}
 
-A valle delle interrogazioni strutturate sui database, le rassegne di settore \citep{jian2021} \citep{xu2023review} \citep{terven2023yolo} \citep{zou2023survey} e gli studi fondazionali sui dataset benchmark e sugli algoritmi tracker di riferimento \citep{pedersen2019brackish} \citep{zhang2022bytetrack} sono stati consultati per contestualizzare l'evoluzione metodologica e definire le baseline di confronto.
+A valle delle interrogazioni strutturate sui database, il corpus è stato integrato mediante analisi delle citazioni (\emph{backward} e \emph{forward citation searching}) a partire dalle rassegne di settore \citep{jian2021, xu2023review, terven2023yolo, zou2023survey} e dagli studi fondazionali sui dataset benchmark e sugli algoritmi tracker di riferimento \citep{pedersen2019brackish, zhang2022bytetrack}.
 
-Prima di lanciare le ricerche è stato definito un \textbf{insieme di controllo} di studi noti a priori come rilevanti: ogni query deve recuperarli tutti e, in caso contrario, viene corretta in base alle parole con cui lo studio mancante è scritto. Esito del test: \DACOMPILARE{N studi recuperati su N; eventuali correzioni}. I record sono stati esportati con abstract, importati in Zotero con una collezione per banca dati (così da conservare la provenienza di ogni record) e deduplicati; lo screening è stato eseguito su \DACOMPILARE{indicare lo strumento effettivamente usato: foglio Excel o Rayyan}.
+Prima di lanciare le ricerche è stato definito un \textbf{insieme di controllo} di studi noti a priori come rilevanti: ogni query deve recuperarli tutti e, in caso contrario, viene corretta in base alle parole con cui lo studio mancante è scritto. I record sono stati esportati con abstract, importati in Zotero con una collezione per banca dati (così da conservare la provenienza di ogni record) e deduplicati; lo screening e l'estrazione dei dati sono stati gestiti in foglio di calcolo strutturato e registro degli esperimenti.
 
 \section{Strategia di Ricerca e Struttura delle Query}
 \label{sec:strategia_query}
@@ -31,7 +31,7 @@ In coerenza con l'architettura modulare \emph{Tracking-by-Detection} di \textbf{
     \item \textbf{Area 2 --- Underwater Multi-Object Tracking (MOT):} dedicata agli algoritmi di associazione spazio-temporale (ByteTrack, BoT-SORT, DeepSORT, StrongSORT, OC-SORT), alla compensazione del moto della camera indotto dalle correnti marine e alle metriche standard di tracciamento.
 \end{enumerate}
 
-Per ciascun filone sono state formulate stringhe booleane mirate (sette query complessive, inclusa una interrogazione dedicata all'esecuzione su piattaforme Jetson), combinando i termini all'interno di ciascuna area semantica mediante l'operatore logico \texttt{OR} e intersecando i blocchi mediante l'operatore \texttt{AND}. Per evitare rumore bibliografico dovuto a modalità sensoriali non ottiche o a scenari fuori dominio, sono stati applicati termini di esclusione tramite l'operatore \texttt{AND NOT} / \texttt{NOT} (\texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}, \texttt{UAV}, \texttt{drone}). La Tabella~\ref{tab:blocchi_query} riassume la struttura concettuale delle query; la sintassi esatta eseguita su ciascun database è riportata integralmente nell'\textbf{Appendice~\ref{app:query}}.
+Per ciascun filone sono state formulate tre query booleane mirate (sei query complessive, distribuite su Scopus, IEEE Xplore e Web of Science), combinando i termini all'interno di ciascuna area semantica mediante l'operatore logico \texttt{OR} e intersecando i blocchi mediante l'operatore \texttt{AND}. Per evitare rumore bibliografico dovuto a modalità sensoriali non ottiche o a scenari fuori dominio, sono stati applicati termini di esclusione tramite l'operatore \texttt{AND NOT} / \texttt{NOT} (\texttt{sonar}, \texttt{radar}, \texttt{acoustic}, \texttt{satellite}, \texttt{UAV}, \texttt{drone}). La Tabella~\ref{tab:blocchi_query} riassume la struttura concettuale delle query; la sintassi esatta eseguita su ciascun database è riportata integralmente nell'\textbf{Appendice~\ref{app:query}}.
 
 \begin{table}[htbp]
 \centering
@@ -54,7 +54,7 @@ Blocco Logico & Area 1: Object Detection & Area 2: Multi-Object Tracking \\
 \end{tabularx}
 \end{table}
 
-Sui motori di ricerca sono stati applicati filtri automatici per lingua (\emph{English}), tipologia documentale (\emph{Journal Articles} e \emph{Conference Proceedings}) e finestra temporale orientata allo stato dell'arte recente (\texttt{PUBYEAR > 2021}, coprendo il periodo 2022--2026), demandando alla consultazione bibliografica di contesto i lavori metodologici seminali precedenti al 2022.
+Sui motori di ricerca sono stati applicati filtri automatici per lingua (\emph{English}), tipologia documentale (\emph{Journal Articles} e \emph{Conference Proceedings}) e finestra temporale orientata allo stato dell'arte recente (\texttt{PUBYEAR > 2021}, coprendo il periodo 2022--2026), demandando alla fase di \emph{citation searching} il recupero dei lavori metodologici seminali precedenti al 2022.
 
 \subsection{Registro delle ricerche e copertura delle banche dati}
 \label{sec:registro}
@@ -108,7 +108,7 @@ Per ciascuno studio incluso nella sintesi finale sono stati estratti sistematica
 \section{Procedura di screening ed estrazione dei dati}
 \label{sec:screening}
 
-Lo screening è articolato in tre passi (titolo, abstract, \emph{full-text}). La procedura prevista dal protocollo è lo screening indipendente e in cieco da parte di due revisori (\emph{CV \& AI Engineer} e \emph{Validation Engineer}), con risoluzione dei conflitti da parte di un terzo revisore (\emph{Project Manager}); l'accordo tra revisori è misurato con il coefficiente $\kappa$ di Cohen, già impiegato dal gruppo nell'audit della visibilità dei dataset. Esiti: $\kappa = \DACOMPILARE{valore}$, conflitti risolti $\DACOMPILARE{N}$.
+Lo screening è articolato in tre passi (titolo, abstract, \emph{full-text}). La procedura prevista dal protocollo è lo screening indipendente e in cieco da parte di due revisori (\emph{CV \& AI Engineer} e \emph{Validation Engineer}), con risoluzione dei conflitti da parte di un terzo revisore (\emph{Project Manager}); l'accordo tra revisori è misurato con il coefficiente $\kappa$ di Cohen, già impiegato dal gruppo nell'audit della visibilità dei dataset.
 
 Per ogni studio incluso è stata compilata una griglia di estrazione con una colonna per ciascuna domanda di ricerca: RQ1 $\rightarrow$ architettura, modifiche, dataset, metriche di detection; RQ2 $\rightarrow$ tracker, detector associato, metriche di tracking; RQ3 $\rightarrow$ hardware e velocità dichiarati; RQ4 $\rightarrow$ tipo di \emph{split}, test indipendente, metriche riportate. I dati sono trascritti \emph{come riportati dallo studio}, senza conversioni; quando un dato non è presente si scrive \nr\ (non riportato), senza inventarlo né lasciare la cella vuota. Un dato mancante è esso stesso un risultato della revisione.
 
@@ -120,9 +120,9 @@ Le checklist di rischio di \emph{bias} usate nelle \emph{systematic review} medi
 \section{Processo di Selezione e Diagramma di Flusso PRISMA 2020}
 \label{sec:prisma}
 
-Il percorso di identificazione, screening ed eleggibilità è schematizzato nel diagramma di flusso PRISMA 2020 riportato in Figura~\ref{fig:prisma_flow}. A partire dai \textbf{4.772 record} complessivi individuati nelle tre banche dati (Scopus, IEEE Xplore e Web of Science), la rimozione dei duplicati e lo screening su titolo e abstract hanno permesso di isolare i lavori focalizzati sulla percezione visiva ottica di fauna marina e organismi bentonici.
+Il percorso di identificazione, screening ed eleggibilità è schematizzato nel diagramma di flusso PRISMA 2020 riportato in Figura~\ref{fig:prisma_flow}. A partire dai \textbf{4.772 record} complessivi individuati nelle tre banche dati (Scopus, IEEE Xplore e Web of Science) e dalla rimozione di \textbf{1.599 duplicati} (\textbf{3.173 record unici}), l'insieme deduplicato è stato ordinato per rilevanza selezionando i primi \textbf{20 risultati per ciascuna delle 6 query} (due su Scopus, due su IEEE Xplore e due su Web of Science), per un sottoinsieme mirato di \textbf{120 record}.
 
-La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla selezione di \textbf{15 studi primari} ad alta pertinenza per il progetto VisionTrack (di cui 14 studi sperimentali primari analizzati nella distribuzione bibliometrica della Sezione~\ref{sec:reporting_results}, superando ampiamente la soglia minima metodologica di 10 articoli). Essi coprono in modo bilanciato il confronto tra generazioni YOLO in ambiente subacqueo \citep{gasparovic2023, liufms2024, huchen2025moa, zhanganimals2026}, l'effetto delle tecniche di enhancement sul rilevamento \citep{li2022} e il tracciamento multi-pesce in scenari con occlusioni e moto della camera \citep{zhai2023, he2024, ebubytetrack2025, tian2026fishdet}. Gli articoli seminali sui dataset benchmark \citep{pedersen2019brackish} e sugli algoritmi tracker di riferimento \citep{zhang2022bytetrack}, così come le rassegne di settore \citep{jian2021, xu2023review, terven2023yolo, zou2023survey}, la letteratura metodologica \citep{kitchenham2007, petersen2008mapping, page2021prisma, luiten2021hota}, le banche dati \citep{katija2022fathomnet} e il \emph{preprint} \citep{wang2023enhancement} (non sottoposto a \emph{peer review}, criterio IC5), sono impiegati esclusivamente come riferimenti metodologici e baseline di contesto e non rientrano nel flusso quantitativo PRISMA.
+A valle dell'analisi di questi \textbf{120 record} per rilevanza sono stati selezionati \textbf{15 articoli} pertinenti per l'analisi dello stato dell'arte: \textbf{9 articoli} sono stati letti e verificati in \emph{full-text}, mentre i restanti \textbf{6 articoli} sono stati valutati a livello di \emph{abstract}. Le rassegne di settore \citep{jian2021, xu2023review, terven2023yolo, zou2023survey}, gli studi fondazionali su dataset benchmark e algoritmi di riferimento \citep{pedersen2019brackish, zhang2022bytetrack, aharon2022botsort, wojke2017deepsort, du2023strongsort, cao2023ocsort, maggiolino2023deepocsort}, la letteratura metodologica \citep{kitchenham2007, petersen2008mapping, page2021prisma, luiten2021hota}, le banche dati \citep{katija2022fathomnet} e il \emph{preprint} \citep{wang2023enhancement} (non sottoposto a \emph{peer review}, criterio IC5), sono impiegati esclusivamente come riferimenti metodologici e baseline di contesto e non rientrano nel conteggio dei 15 articoli selezionati.
 
 \begin{figure}[htbp]
 \centering
@@ -171,19 +171,19 @@ La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla
 };
 
 \node[box] (screen_ta) at (0, -5.5) {
-    \textbf{Sottoinsieme prioritario per rilevanza} ($n = 120$)\\
-    \scriptsize\emph{Primi 20 per ciascuna delle 6 query (2 Scopus, 2 IEEE, 2 WoS); non selezionati nel top-20 o esclusi (EC1--EC3): $n = 3.053$ su $3.173$}
+    \textbf{Sottoinsieme estratto per rilevanza} ($n = 120$)\\
+    \scriptsize\emph{Top-20 per ciascuna delle 6 query (2 Scopus, 2 IEEE, 2 WoS); non selezionati nel top-20 o esclusi (EC1--EC3): $n = 3.053$ su $3.173$}
 };
 
 \node[box] (full_elig) at (0, -8.4) {
     \textbf{Articoli selezionati dal set di rilevanza} ($n = 15$)\\
-    \scriptsize\emph{9 letti in full-text e 6 valutati a livello di abstract (esclusi per pertinenza/metriche/dati EC2--EC4: $n = 105$ su $120$)}
+    \scriptsize\emph{9 letti in full-text e 6 valutati su abstract (esclusi per pertinenza/metriche/dati EC2--EC4: $n = 105$ su $120$)}
 };
 
 % Box Finale Unico
 \node[box, fill=gray!14] (final_inc) at (0, -11.4) {
-    \textbf{Totale studi primari inclusi nella sintesi dello Stato dell'Arte ($N = 15$)}\\
-    \scriptsize 9 articoli verificati in full-text + 6 valutati su abstract (criterio minimo $\ge 10$ soddisfatto)
+    \textbf{Totale articoli inclusi nella sintesi dello Stato dell'Arte ($N = 15$)}\\
+    \scriptsize 9 articoli letti in full-text + 6 valutati a livello di abstract
 };
 
 % Frecce
@@ -200,4 +200,4 @@ La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla
 \section{Limiti della revisione}
 \label{sec:limiti_review}
 
-La revisione ha limiti che vanno dichiarati. (i) Sono state interrogate tre banche dati generaliste; non sono state usate banche dati disciplinari come Compendex o ACM Digital Library, che per l'ingegneria sarebbero una terza fonte utile. (ii) La finestra temporale (dal 2022) e la sola lingua inglese possono escludere lavori precedenti o non anglofoni, parzialmente compensati dai riferimenti fondazionali di contesto. (iii) La letteratura grigia (rapporti tecnici, tesi) è esclusa. (iv) Il numero di studi primari è ridotto e molti hanno dataset diversi, quindi i confronti numerici tra studi sono indicativi e non costituiscono una graduatoria. (v) Per alcuni studi recenti il \emph{full-text} non è stato verificato dal gruppo (indicati con $\dagger$ nelle tabelle del Capitolo~\ref{chap:analisi_letteratura}). (vi) Lo screening dipende dal numero di revisori e dal loro accordo (Sezione~\ref{sec:screening}). (vii) Il rischio di \emph{publication bias} è presente perché gli studi tendono a riportare i risultati migliori.
+La revisione ha limiti che vanno dichiarati. (i) Sono state interrogate tre banche dati generaliste; non sono state usate banche dati disciplinari come Compendex o ACM Digital Library, che per l'ingegneria sarebbero una terza fonte utile. (ii) La finestra temporale (dal 2022) e la sola lingua inglese possono escludere lavori precedenti o non anglofoni, parzialmente compensati dai riferimenti fondazionali di contesto. (iii) La letteratura grigia (rapporti tecnici, tesi) è esclusa. (iv) Il numero di articoli selezionati è ridotto e molti hanno dataset diversi, quindi i confronti numerici tra studi sono indicativi e non costituiscono una graduatoria. (v) Una quota degli articoli è stata valutata a livello di \emph{abstract} (6 su 15) o senza verifica integrale del \emph{full-text} per tutti i dettagli sperimentali. (vi) Lo screening dipende dal numero di revisori e dal loro accordo (Sezione~\ref{sec:screening}). (vii) Il rischio di \emph{publication bias} è presente perché gli studi tendono a riportare i risultati migliori.
