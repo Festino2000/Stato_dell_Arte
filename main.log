@@ -1142,22 +1142,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 33--33
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: CB4E6679A838F821CB5CE5ED372D67BB;14330
-(rerunfilecheck)             After:  8F2A9A82E5ABE6D36646A1C9887C6DB0;14283.
-
-Package rerunfilecheck Warning: File `main.brf' has changed.
-(rerunfilecheck)                Rerun to get bibliographical references right.
-
-Package rerunfilecheck Info: Checksums for `main.brf':
-(rerunfilecheck)             Before: 7F122CCA38147C479A838761D0A275B7;10804
-(rerunfilecheck)             After:  B89EE8072F6775DF687A403792FF2974;10593.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 8F2A9A82E5ABE6D36646A1C9887C6DB0;14283.
+Package rerunfilecheck Info: File `main.brf' has not changed.
+(rerunfilecheck)             Checksum: B89EE8072F6775DF687A403792FF2974;10593.
  ) 
 Here is how much of TeX's memory you used:
  32386 strings out of 467310
