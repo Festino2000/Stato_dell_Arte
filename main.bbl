@@ -123,11 +123,6 @@ Matthew~J. Page, Joanne~E. McKenzie, Patrick~M. Bossuyt, Isabelle Boutron,
 \newblock \emph{BMJ}, 372:\penalty0 n71, 2021.
 \newblock \doi{10.1136/bmj.n71}.
 
-\bibitem[Wang et~al.(2023)]{wang2023enhancement}
-Yudong Wang et~al.
-\newblock Is underwater image enhancement all object detectors need?
-\newblock \emph{arXiv preprint arXiv:2311.18814}, 2023.
-
 \bibitem[Pedersen et~al.(2019)Pedersen, Bruslund~Haurum, Gade, and
   Moeslund]{pedersen2019brackish}
 Malte Pedersen, Joakim Bruslund~Haurum, Rikke Gade, and Thomas~B. Moeslund.
@@ -176,6 +171,11 @@ Hao Tian, Ming Li, Wei Zhang, et~al.
 \newblock {FishDet-XR} and {FishBoT-SLR-TDR}: A {YOLO11s}-based detection and
   tracker-side recovery-reranking framework for underwater fish tracking.
 \newblock \emph{Journal of Marine Science and Engineering}, 14, 2026.
+
+\bibitem[Wang et~al.(2023)]{wang2023enhancement}
+Yudong Wang et~al.
+\newblock Is underwater image enhancement all object detectors need?
+\newblock \emph{arXiv preprint arXiv:2311.18814}, 2023.
 
 \bibitem[Aharon et~al.(2022)Aharon, Orfaig, and Bobrovsky]{aharon2022botsort}
 Nir Aharon, Roy Orfaig, and Ben-Zion Bobrovsky.

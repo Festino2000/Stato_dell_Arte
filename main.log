@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.5)  9 DEC 2026 13:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.5)  9 DEC 2026 14:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1063,12 +1063,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 54--54
 []|\T1/pcr/m/n/10 sonar\T1/ppl/m/n/10 (+20) , \T1/pcr/m/n/10 radar\T1/ppl/m/n/10 (+20) , \T1/pcr/m/n/10 acoustic\T1/ppl/m/n/10 (+20) ,
  []
 
-[6] [7] [8]
-Overfull \hbox (78.17732pt too wide) in paragraph at lines 125--126
-\T1/ppl/m/n/10.95 (-20) le di-chia-ra-to di \T1/ppl/b/n/10.95 (-20) 21 pub-bli-ca-zio-ni [][][][][][]\T1/ppl/m/n/10.95 (-20) .
- []
-
-) [9] [10]
+[6] [7] [8]) [9] [10]
 \openout2 = `chapters/03_analisi_letteratura.aux'.
 
  (chapters/03_analisi_letteratura.tex
@@ -1150,20 +1145,20 @@ L3 programming layer <2026-09-09>
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 8F2A9A82E5ABE6D36646A1C9887C6DB0;14283.
 Package rerunfilecheck Info: File `main.brf' has not changed.
-(rerunfilecheck)             Checksum: A0E757425B40E196B8A7786E568C9FBF;10556.
+(rerunfilecheck)             Checksum: B89EE8072F6775DF687A403792FF2974;10593.
  ) 
 Here is how much of TeX's memory you used:
- 32428 strings out of 467310
- 608650 string characters out of 5402814
- 1036789 words of memory out of 5000000
- 60228 multiletter control sequences out of 15000+600000
- 752548 words of font info for 705 fonts, out of 8000000 for 9000
+ 32386 strings out of 467310
+ 607943 string characters out of 5402814
+ 1036788 words of memory out of 5000000
+ 60193 multiletter control sequences out of 15000+600000
+ 752162 words of font info for 700 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 111i,15n,139p,1750b,941s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 111i,15n,139p,1648b,952s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\diego\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\diego\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0800.pk> <C:\Users\diego\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0600.pk> <C:\Users\diego\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0700.pk> <C:\Users\diego\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/public/mathpazo/fplmr.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/public/mathpazo/fplmri.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplb8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplbi8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplr8a.pfb><C:/Users/diego/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (38 pages, 473787 bytes).
+Output written on main.pdf (38 pages, 472666 bytes).
 PDF statistics:
- 1111 PDF objects out of 1200 (max. 8388607)
+ 1113 PDF objects out of 1200 (max. 8388607)
  155 named destinations out of 1000 (max. 500000)
  165258 words of extra memory for PDF output out of 184870 (max. 10000000)
 

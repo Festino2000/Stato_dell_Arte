@@ -14,7 +14,7 @@
 \contentsline {section}{\numberline {2.4}Criteri di Inclusione ed Esclusione}{7}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Procedura di screening ed estrazione dei dati}{8}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Valutazione della completezza del \emph {reporting}}{8}{subsection.2.5.1}%
-\contentsline {section}{\numberline {2.6}Processo di Selezione e Diagramma di Flusso PRISMA 2020}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.6}Processo di Selezione e Diagramma di Flusso PRISMA 2020}{8}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Limiti della revisione}{9}{section.2.7}%
 \contentsline {chapter}{\numberline {3}Sintesi dei Principali Risultati e Analisi della Letteratura}{11}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Architettura Generale delle Pipeline di Visione Subacquea}{11}{section.3.1}%
