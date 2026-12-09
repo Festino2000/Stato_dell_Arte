@@ -137,7 +137,7 @@ La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla
         align=center,
         font=\footnotesize,
         inner sep=6pt,
-        text width=7.8cm
+        text width=8.2cm
     },
     phase/.style={
         rectangle,
@@ -154,9 +154,9 @@ La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla
 ]
 
 % Etichette laterali fasi PRISMA
-\node[phase, minimum width=2.0cm] (ph_id) at (-4.9, 0) {Identificazione};
-\node[phase, minimum width=6.6cm] (ph_sc) at (-4.9, -5.4) {Screening};
-\node[phase, minimum width=1.8cm] (ph_in) at (-4.9, -10.8) {Inclusione};
+\node[phase, minimum width=2.0cm] (ph_id) at (-5.1, 0) {Identificazione};
+\node[phase, minimum width=7.2cm] (ph_sc) at (-5.1, -5.6) {Screening};
+\node[phase, minimum width=1.8cm] (ph_in) at (-5.1, -11.4) {Inclusione};
 
 % Flusso principale (Banche dati)
 \node[box] (id_db) at (0, 0) {
@@ -170,20 +170,20 @@ La successiva valutazione dei testi integrali (\emph{full-text}) ha portato alla
     \scriptsize\emph{Duplicati rimossi tra database: $n = 1.599$}
 };
 
-\node[box] (screen_ta) at (0, -5.4) {
-    \textbf{Record sottoposti a screening titolo/abstract}\\
-    \scriptsize\emph{Esclusi per dominio non ottico o fuori scopo (EC1--EC3): $n = \DACOMPILARE{excl ta}$}
+\node[box] (screen_ta) at (0, -5.5) {
+    \textbf{Sottoinsieme prioritario per rilevanza} ($n = 120$)\\
+    \scriptsize\emph{Primi 20 per ciascuna delle 6 query (2 Scopus, 2 IEEE, 2 WoS); non selezionati nel top-20 o esclusi (EC1--EC3): $n = 3.053$ su $3.173$}
 };
 
-\node[box] (full_elig) at (0, -8.1) {
-    \textbf{Articoli valutati in full-text} ($n = \DACOMPILARE{ft}$)\\
-    \scriptsize\emph{Esclusi per assenza di metriche detection/MOT o dati replicabili (EC2, EC4): $n = \DACOMPILARE{excl ft}$}
+\node[box] (full_elig) at (0, -8.4) {
+    \textbf{Articoli selezionati dal set di rilevanza} ($n = 15$)\\
+    \scriptsize\emph{9 letti in full-text e 6 valutati a livello di abstract (esclusi per pertinenza/metriche/dati EC2--EC4: $n = 105$ su $120$)}
 };
 
 % Box Finale Unico
-\node[box, fill=gray!14] (final_inc) at (0, -10.8) {
+\node[box, fill=gray!14] (final_inc) at (0, -11.4) {
     \textbf{Totale studi primari inclusi nella sintesi dello Stato dell'Arte ($N = 15$)}\\
-    \scriptsize Articoli \emph{peer-reviewed} su detection, enhancement e MOT (criterio minimo $\ge 10$ soddisfatto)
+    \scriptsize 9 articoli verificati in full-text + 6 valutati su abstract (criterio minimo $\ge 10$ soddisfatto)
 };
 
 % Frecce
