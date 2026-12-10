@@ -4,12 +4,12 @@
 \section{Tipo di revisione e impostazione}
 \label{sec:tipo_review}
 
-La rassegna è una \emph{systematic literature review} di tipo \emph{mapping}, impostata secondo \citep{kitchenham2007} e \citep{petersen2008mapping} e riportata con PRISMA 2020 \citep{page2021prisma}. L'obiettivo non è stimare un effetto, ma mappare quali soluzioni esistono per ogni stadio della pipeline, con quali risultati e con quali protocolli di valutazione, per rispondere alle domande RQ1--RQ4 della Sezione~\ref{sec:rq}. Per questo motivo non è prevista una meta-analisi, e al posto della valutazione formale del rischio di \emph{bias} si effettua una valutazione della completezza del \emph{reporting} (Sezione~\ref{sec:reporting_quality}).
+La rassegna è una \emph{systematic literature review} di tipo \emph{mapping}, impostata secondo le relative linee guida metodologiche e riportata con PRISMA 2020. L'obiettivo non è stimare un effetto, ma mappare quali soluzioni esistono per ogni stadio della pipeline, con quali risultati e con quali protocolli di valutazione, per rispondere alle domande RQ1--RQ4 della Sezione~\ref{sec:rq}. Per questo motivo non è prevista una meta-analisi, e al posto della valutazione formale del rischio di \emph{bias} si effettua una valutazione della completezza del \emph{reporting} (Sezione~\ref{sec:reporting_quality}).
 
 \section{Protocollo Sistematico e Banche Dati Consultate}
 \label{sec:banche_dati}
 
-Per garantire rigore metodologico, trasparenza e riproducibilità nell'analisi dello stato dell'arte, la rassegna bibliografica è stata condotta secondo le linee guida \emph{Preferred Reporting Items for Systematic Reviews and Meta-Analyses} (PRISMA 2020) \citep{page2021prisma}. L'indagine ha riguardato la letteratura scientifica sottoposta a revisione paritaria (\emph{peer-reviewed}) pubblicata su riviste internazionali e atti di conferenza del settore.
+Per garantire rigore metodologico, trasparenza e riproducibilità nell'analisi dello stato dell'arte, la rassegna bibliografica è stata condotta secondo le linee guida \emph{Preferred Reporting Items for Systematic Reviews and Meta-Analyses} (PRISMA 2020). L'indagine ha riguardato la letteratura scientifica sottoposta a revisione paritaria (\emph{peer-reviewed}) pubblicata su riviste internazionali e atti di conferenza del settore.
 
 La ricerca sistematica è stata eseguita nel mese di \textbf{novembre 2026} (estrazione primaria il 3 novembre 2026, con verifica e consolidamento fino al 12 novembre 2026) interrogando tre banche dati bibliografiche di riferimento per l'ingegneria dell'informazione e le tecnologie marine:
 \begin{itemize}
@@ -18,7 +18,7 @@ La ricerca sistematica è stata eseguita nel mese di \textbf{novembre 2026} (est
     \item \textbf{Web of Science (WoS Core Collection)}: impiegato per consolidare la copertura su riviste indicizzate ad alto impatto nei domini dell'acquacoltura, dell'ecologia marina e del \emph{Deep Learning}.
 \end{itemize}
 
-A valle delle interrogazioni strutturate sui database, il corpus è stato integrato mediante analisi delle citazioni (\emph{backward} e \emph{forward citation searching}) a partire dalle rassegne di settore \citep{jian2021, xu2023review, terven2023yolo, zou2023survey} e dagli studi fondazionali sui dataset benchmark e sugli algoritmi tracker di riferimento \citep{pedersen2019brackish, zhang2022bytetrack}.
+A valle delle interrogazioni strutturate sui database, il corpus è stato integrato mediante analisi delle citazioni (\emph{backward} e \emph{forward citation searching}) a partire dalle rassegne di settore e dagli studi fondazionali sui dataset benchmark e sugli algoritmi tracker di riferimento.
 
 Prima di lanciare le ricerche è stato definito un \textbf{insieme di controllo} di studi noti a priori come rilevanti: ogni query deve recuperarli tutti e, in caso contrario, viene corretta in base alle parole con cui lo studio mancante è scritto. I record sono stati esportati con abstract, importati in Zotero con una collezione per banca dati (così da conservare la provenienza di ogni record) e deduplicati; lo screening e l'estrazione dei dati sono stati gestiti in foglio di calcolo strutturato e registro degli esperimenti.
 
@@ -63,7 +63,7 @@ Ogni ricerca è documentata con banca dati, area tematica, filtri applicati e nu
 
 \begin{table}[htbp]
 \centering
-\caption{Registro delle ricerche bibliografiche (novembre 2026).}
+\caption{Registro delle ricerche bibliografiche}
 \label{tab:registro}
 \footnotesize
 \begin{tabularx}{\textwidth}{>{\bfseries}l l l X r}
@@ -108,14 +108,25 @@ Per ogni studio incluso nella sintesi finale sono stati estratti metadati omogen
 \subsection{Valutazione della completezza del \emph{reporting}}
 \label{sec:reporting_quality}
 
-Le checklist di rischio di \emph{bias} usate nelle \emph{systematic review} mediche (ad esempio JBI) sono costruite per disegni clinici e non si adattano a studi di visione artificiale. In coerenza con la natura \emph{mapping} della revisione, si valuta quindi la completezza del \emph{reporting} con sei elementi: (R1) unità e criterio dello \emph{split} dichiarati (frame, immagine, video); (R2) insieme di test indipendente da quello usato per la selezione del modello; (R3) hardware di inferenza dichiarato; (R4) metriche di tracking standard (almeno MOTA o IDF1, preferibilmente HOTA \citep{luiten2021hota}); (R5) variabilità tra \emph{seed} o partizioni; (R6) latenza o FPS misurati sulla pipeline completa. I risultati sono nella Sezione~\ref{sec:reporting_results}.
+Le checklist di rischio di \emph{bias} usate nelle \emph{systematic review} mediche sono costruite per disegni clinici e non si adattano a studi di visione artificiale. In coerenza con la natura \emph{mapping} della revisione, si valuta quindi la completezza del \emph{reporting} mediante i seguenti elementi:
+
+\begin{itemize}
+    \item \textbf{R1:} unità e criterio dello \emph{split} dichiarati (frame, immagine, video);
+    \item \textbf{R2:} insieme di test indipendente da quello usato per la selezione del modello;
+    \item \textbf{R3:} hardware di inferenza dichiarato;
+    \item \textbf{R4:} metriche di tracking standard (almeno MOTA o IDF1, preferibilmente HOTA );
+    \item \textbf{R5:} variabilità tra \emph{seed} o partizioni;
+    \item \textbf{R6:} latenza o FPS misurati sulla pipeline completa.
+\end{itemize}
+
+I risultati sono nella Sezione~\ref{sec:reporting_results}.
 
 \section{Processo di Selezione e Diagramma di Flusso PRISMA 2020}
 \label{sec:prisma}
 
 Il percorso di identificazione, screening ed eleggibilità è schematizzato nel diagramma di flusso PRISMA 2020 riportato in Figura~\ref{fig:prisma_flow}. A partire dai \textbf{4.772 record} complessivi individuati nelle tre banche dati (Scopus, IEEE Xplore e Web of Science) e dalla rimozione di \textbf{1.599 duplicati} (\textbf{3.173 record unici}), l'insieme deduplicato è stato ordinato per rilevanza selezionando i primi \textbf{20 risultati per ciascuna delle 6 query} (due su Scopus, due su IEEE Xplore e due su Web of Science), per un sottoinsieme mirato di \textbf{120 record}.
 
-A valle dell'analisi di questi \textbf{120 record} per rilevanza sono stati selezionati \textbf{15 articoli} pertinenti per l'analisi dello stato dell'arte: \textbf{9 articoli} sono stati letti e verificati in \emph{full-text}, mentre i restanti \textbf{6 articoli} sono stati valutati a livello di \emph{abstract}. Le rassegne di settore \citep{jian2021, xu2023review, terven2023yolo, zou2023survey}, gli studi fondazionali su dataset benchmark e algoritmi di riferimento \citep{pedersen2019brackish, zhang2022bytetrack, aharon2022botsort, wojke2017deepsort, du2023strongsort, cao2023ocsort, maggiolino2023deepocsort}, la letteratura metodologica \citep{kitchenham2007, petersen2008mapping, page2021prisma, luiten2021hota}, le banche dati \citep{katija2022fathomnet} e il \emph{preprint} \citep{wang2023enhancement} (non sottoposto a \emph{peer review}, criterio IC5), sono impiegati esclusivamente come riferimenti metodologici e baseline di contesto e non rientrano nel conteggio dei 15 articoli selezionati.
+A valle dell'analisi di questi \textbf{120 record} per rilevanza sono stati selezionati \textbf{15 articoli} pertinenti per l'analisi dello stato dell'arte: \textbf{9 articoli} sono stati letti e verificati in \emph{full-text}, mentre i restanti \textbf{6 articoli} sono stati valutati a livello di \emph{abstract}. Le rassegne di settore, gli studi fondazionali su dataset benchmark e algoritmi di riferimento, la letteratura metodologica, le banche dati e i preprint non sottoposti a revisione paritaria (criterio IC5) sono impiegati esclusivamente come riferimenti metodologici e baseline di contesto e non rientrano nel conteggio dei 15 articoli selezionati.
 
 \begin{figure}[htbp]
 \centering
