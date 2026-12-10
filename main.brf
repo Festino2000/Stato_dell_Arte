@@ -1,15 +1,8 @@
 \backcite {ebubytetrack2025}{{1}{1.1}{section.1.1}}
-\backcite {liufms2024}{{1}{1.1}{section.1.1}}
 \backcite {zhai2023}{{1}{1.1}{section.1.1}}
-\backcite {zhanganimals2026}{{1}{1.1}{section.1.1}}
 \backcite {he2024}{{1}{1.1}{section.1.1}}
 \backcite {zhao2022}{{1}{1.1}{section.1.1}}
-\backcite {zhao2022}{{1}{1.1}{section.1.1}}
 \backcite {jian2021}{{1}{1.1}{section.1.1}}
-\backcite {ebubytetrack2025}{{1}{1.1}{section.1.1}}
-\backcite {jian2021}{{1}{1.2}{section.1.2}}
-\backcite {li2022}{{1}{1.2}{section.1.2}}
-\backcite {li2022}{{2}{1.2}{section.1.2}}
 \backcite {liufms2024}{{2}{1.2}{section.1.2}}
 \backcite {li2022}{{2}{1.2}{section.1.2}}
 \backcite {liufms2024}{{2}{1.2}{section.1.2}}
@@ -18,7 +11,6 @@
 \backcite {ebubytetrack2025}{{2}{1.2}{section.1.2}}
 \backcite {he2024}{{2}{1.2}{section.1.2}}
 \backcite {zhao2022}{{2}{1.2}{section.1.2}}
-\backcite {zhanganimals2026}{{2}{1.2}{section.1.2}}
 \backcite {jian2021}{{2}{1.3}{section.1.3}}
 \backcite {xu2023review}{{2}{1.3}{section.1.3}}
 \backcite {terven2023yolo}{{2}{1.3}{section.1.3}}
@@ -27,7 +19,6 @@
 \backcite {kitchenham2007}{{3}{1.4}{section.1.4}}
 \backcite {petersen2008mapping}{{3}{1.4}{section.1.4}}
 \backcite {page2021prisma}{{3}{1.4}{section.1.4}}
-\backcite {zhai2023}{{3}{1.5}{section.1.5}}
 \backcite {ebubytetrack2025}{{3}{1.5}{section.1.5}}
 \backcite {kitchenham2007}{{5}{2.1}{section.2.1}}
 \backcite {petersen2008mapping}{{5}{2.1}{section.2.1}}
@@ -59,7 +50,6 @@
 \backcite {wang2023enhancement}{{8}{2.5}{section.2.5}}
 \backcite {ebubytetrack2025}{{11}{3.2}{section.3.2}}
 \backcite {he2024}{{11}{3.2}{section.3.2}}
-\backcite {zhai2023}{{11}{3.2}{section.3.2}}
 \backcite {jian2021}{{11}{1}{Item.15}}
 \backcite {li2022}{{11}{1}{Item.15}}
 \backcite {terven2023yolo}{{11}{2}{Item.16}}
@@ -99,7 +89,7 @@
 \backcite {he2024}{{14}{3}{Item.23}}
 \backcite {liufms2024}{{14}{3.4.2}{Item.23}}
 \backcite {zhanganimals2026}{{14}{3.4.2}{Item.23}}
-\backcite {liufms2024}{{14}{3.4.3}{table.caption.9}}
+\backcite {liufms2024}{{14}{1}{Hfootnote.1}}
 \backcite {zhao2022}{{15}{3.1}{table.caption.9}}
 \backcite {li2022}{{15}{3.1}{table.caption.9}}
 \backcite {gasparovic2023}{{15}{3.1}{table.caption.9}}
@@ -125,7 +115,7 @@
 \backcite {nabiebu2026deepocsort}{{17}{3.5.2}{subsection.3.5.2}}
 \backcite {lis2025imm}{{17}{3.5.2}{subsection.3.5.2}}
 \backcite {liuj2024benthic}{{17}{3.5.2}{subsection.3.5.2}}
-\backcite {he2024}{{17}{3.5.3}{table.caption.10}}
+\backcite {he2024}{{17}{2}{Hfootnote.2}}
 \backcite {he2024}{{18}{3.2}{table.caption.10}}
 \backcite {ebubytetrack2025}{{18}{3.2}{table.caption.10}}
 \backcite {zhai2023}{{18}{3.2}{table.caption.10}}
@@ -155,16 +145,14 @@
 \backcite {liufms2024}{{20}{3.7}{section.3.7}}
 \backcite {cao2023ocsort}{{20}{2}{Item.27}}
 \backcite {ebubytetrack2025}{{20}{1}{Item.28}}
-\backcite {zhai2023}{{20}{1}{Item.28}}
 \backcite {he2024}{{20}{1}{Item.28}}
-\backcite {liufms2024}{{21}{2}{Item.29}}
-\backcite {zhanganimals2026}{{21}{2}{Item.29}}
-\backcite {gasparovic2023}{{21}{2}{Item.29}}
+\backcite {liufms2024}{{20}{2}{Item.29}}
+\backcite {zhanganimals2026}{{20}{2}{Item.29}}
+\backcite {gasparovic2023}{{20}{2}{Item.29}}
 \backcite {ebubytetrack2025}{{21}{3}{Item.30}}
 \backcite {he2024}{{21}{3}{Item.30}}
 \backcite {he2024}{{21}{4}{Item.31}}
 \backcite {jian2021}{{22}{4.1.1}{subsection.4.1.1}}
-\backcite {xu2023review}{{22}{4.1.1}{subsection.4.1.1}}
 \backcite {xu2023review}{{22}{4.1.1}{subsection.4.1.1}}
 \backcite {zhai2023}{{22}{4.1.1}{subsection.4.1.1}}
 \backcite {huchen2025moa}{{22}{4.1.1}{subsection.4.1.1}}

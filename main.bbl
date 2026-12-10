@@ -13,27 +13,12 @@ Iffat~Era Ebu, M~M Nabi, Chiranjibi Shah, Jack Prior, Matthew~D. Grossi,
   algorithm.
 \newblock In \emph{OCEANS 2025 (MTS/IEEE)}, 2025.
 
-\bibitem[Liu et~al.(2025)Liu, Wu, Li, and Lin]{liufms2024}
-Mingxin Liu, Yujie Wu, Ruixin Li, and Cong Lin.
-\newblock {LFN-YOLO}: precision underwater small object detection via a
-  lightweight reparameterized approach.
-\newblock \emph{Frontiers in Marine Science}, 11:\penalty0 1513740, 2025.
-\newblock \doi{10.3389/fmars.2024.1513740}.
-\newblock Pubblicato il 23 gennaio 2025.
-
 \bibitem[Zhai et~al.(2023)Zhai, Wei, Wu, Zhao, and Huang]{zhai2023}
 Xianyi Zhai, Honglei Wei, Hongda Wu, Qing Zhao, and Meng Huang.
 \newblock Multi-target tracking algorithm in aquaculture monitoring based on
   deep learning.
 \newblock \emph{Ocean Engineering}, 289:\penalty0 116005, 2023.
 \newblock \doi{10.1016/j.oceaneng.2023.116005}.
-
-\bibitem[Zhang et~al.(2026)Zhang, Zhang, and Liu]{zhanganimals2026}
-Hanyu Zhang, Zhongde Zhang, and Weiping Liu.
-\newblock An ultra-lightweight fish detection model for real-time aquatic
-  animal monitoring on embedded platforms.
-\newblock \emph{Animals}, 16\penalty0 (17):\penalty0 2640, 2026.
-\newblock \doi{10.3390/ani16172640}.
 
 \bibitem[He et~al.(2024)He, Huang, Liu, Zhao, and Li]{he2024}
 Mingle He, Yang-Cheng Huang, Heng Liu, Yao Zhao, and Jun-Yi Li.
@@ -56,6 +41,14 @@ Muwei Jian, Xiangyu Liu, Hanjiang Luo, Xiangwei Lu, Hui Yu, and Junyu Dong.
 \newblock \emph{Signal Processing: Image Communication}, 91:\penalty0 116088,
   2021.
 \newblock \doi{10.1016/j.image.2020.116088}.
+
+\bibitem[Liu et~al.(2025)Liu, Wu, Li, and Lin]{liufms2024}
+Mingxin Liu, Yujie Wu, Ruixin Li, and Cong Lin.
+\newblock {LFN-YOLO}: precision underwater small object detection via a
+  lightweight reparameterized approach.
+\newblock \emph{Frontiers in Marine Science}, 11:\penalty0 1513740, 2025.
+\newblock \doi{10.3389/fmars.2024.1513740}.
+\newblock Pubblicato il 23 gennaio 2025.
 
 \bibitem[Li et~al.(2022)Li, Fan, Cai, Lyu, and Ren]{li2022}
 Peng Li, Yibing Fan, Zhengyang Cai, Zhiyu Lyu, and Weijie Ren.
@@ -198,6 +191,13 @@ Jian Liu, Qian Li, Shantao Song, and Kaliyeva Kulyash.
   an improved {YOLO}+{DeepSORT} network.
 \newblock \emph{IEEE Access}, 12:\penalty0 113866--113878, 2024.
 \newblock \doi{10.1109/ACCESS.2024.3443337}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhang, and Liu]{zhanganimals2026}
+Hanyu Zhang, Zhongde Zhang, and Weiping Liu.
+\newblock An ultra-lightweight fish detection model for real-time aquatic
+  animal monitoring on embedded platforms.
+\newblock \emph{Animals}, 16\penalty0 (17):\penalty0 2640, 2026.
+\newblock \doi{10.3390/ani16172640}.
 
 \bibitem[Hu and Chen(2025)]{huchen2025moa}
 Zhenyu Hu and Qi~Chen.

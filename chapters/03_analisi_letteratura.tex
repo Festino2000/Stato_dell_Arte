@@ -12,12 +12,12 @@ Ciascuna area \`e corredata da matrici comparative di \textit{trade-off} tra acc
 
 \section{Architettura Generale delle Pipeline di Visione Subacquea}\label{sec:architettura_pipeline}
 
-Dall'analisi delle pubblicazioni selezionate emerge un ampio consenso attorno al paradigma modulare \emph{Tracking-by-Detection} (TBD) quale architettura di riferimento per il monitoraggio automatizzato della fauna marina tramite veicoli subacquei senza equipaggio (ROV e AUV) \citep{ebubytetrack2025} \citep{he2024} \citep{zhai2023}. A differenza degli approcci \emph{end-to-end} congiunti (come TransTrack o FairMOT), che unificano rilevamento e associazione in un'unica rete neurale, il paradigma TBD disaccoppia il problema in stadi sequenziali indipendenti:
+Dall'analisi delle pubblicazioni selezionate emerge un ampio consenso attorno al paradigma modulare \emph{Tracking-by-Detection} (TBD) quale architettura di riferimento per il monitoraggio automatizzato della fauna marina tramite veicoli subacquei senza equipaggio (ROV e AUV) \citep{ebubytetrack2025, he2024}. A differenza degli approcci \emph{end-to-end} congiunti (come TransTrack o FairMOT), che unificano rilevamento e associazione in un'unica rete neurale, il paradigma TBD disaccoppia il problema in stadi sequenziali indipendenti:
 
 \begin{enumerate}
-    \item \textbf{Acquisizione e Pre-Processing:} normalizzazione del flusso video e applicazione opzionale di filtri di \emph{enhancement} radiometrico o di contrasto per attenuare torbidit\`a, dominante cromatica blu-verde e scattering \citep{jian2021} \citep{li2022}.
+    \item \textbf{Acquisizione e Pre-Processing:} normalizzazione del flusso video e applicazione opzionale di filtri di \emph{enhancement} radiometrico o di contrasto per attenuare torbidit\`a, dominante cromatica blu-verde e scattering \citep{jian2021, li2022}.
     \item \textbf{Object Detection:} localizzazione spaziale (tramite \emph{bounding box}) e classificazione degli organismi marini su ciascun singolo fotogramma mediante rilevatori \emph{single-stage} ad alta efficienza, quasi esclusivamente appartenenti alla famiglia YOLO (\emph{You Only Look Once}) \citep{terven2023yolo}.
-    \item \textbf{Temporal Tracking e Data Association:} stima cinematica delle traiettorie tra fotogrammi consecutivi (tipicamente basata su filtri di Kalman) e risoluzione dell'assegnazione ottima (algoritmo ungherese) per mantenere coerente l'identificativo univoco (ID) di ciascun bersaglio nel tempo \citep{zhang2022bytetrack} \citep{aharon2022botsort}.
+    \item \textbf{Temporal Tracking e Data Association:} stima cinematica delle traiettorie tra fotogrammi consecutivi (tipicamente basata su filtri di Kalman) e risoluzione dell'assegnazione ottima (algoritmo ungherese) per mantenere coerente l'identificativo univoco (ID) di ciascun bersaglio nel tempo \citep{zhang2022bytetrack, aharon2022botsort}.
     \item \textbf{Post-Processing ed Estrazione Dati:} filtraggio delle tracce spurie, conteggio degli individui ed esportazione delle traiettorie temporali per analisi ecologiche o di navigazione \citep{liuj2024benthic}.
 \end{enumerate}
 
@@ -28,7 +28,7 @@ La prevalenza del modello TBD in ambito marino è motivata da due fattori ingegn
 \end{enumerate}
 Il confronto diretto del consumo di memoria rispetto ai tracker \emph{joint} basati su Transformer non è invece quantificato negli studi analizzati.
 
-Dal punto di vista sperimentale, la letteratura valida le pipeline su dataset diversi: \textbf{Brackish} (acque salmastre torbide, sei classi: granchi, pesci di taglia normale e piccola, stelle marine, gamberi e meduse) \citep{pedersen2019brackish} \citep{liufms2024}, \textbf{URPC} (organismi bentonici) e \textbf{TrashCan} \citep{liufms2024}, \textbf{WildFish} \citep{zhanganimals2026} e \textbf{GFISHERD24} (455 video naturali del Golfo del Messico, 232.661 frame annotati) \citep{ebubytetrack2025}. Iniziative come \textbf{FathomNet} \citep{katija2022fathomnet} aggregano immagini annotate da esperti per addestrare modelli per l'oceano. Per un progetto di tracking sono rilevanti soprattutto i dataset con annotazioni video (BrackishMOT e DeepSea-MOT, usati da VisionTrack e non oggetto di studi del corpus).
+Dal punto di vista sperimentale, la letteratura valida le pipeline su dataset diversi: \textbf{Brackish} (acque salmastre torbide, sei classi: granchi, pesci di taglia normale e piccola, stelle marine, gamberi e meduse) \citep{pedersen2019brackish, liufms2024}, \textbf{URPC} (organismi bentonici) e \textbf{TrashCan} \citep{liufms2024}, \textbf{WildFish} \citep{zhanganimals2026} e \textbf{GFISHERD24} (455 video naturali del Golfo del Messico, 232.661 frame annotati) \citep{ebubytetrack2025}. Iniziative come \textbf{FathomNet} \citep{katija2022fathomnet} aggregano immagini annotate da esperti per addestrare modelli per l'oceano. Per un progetto di tracking sono rilevanti soprattutto i dataset con annotazioni video (BrackishMOT e DeepSea-MOT, usati da VisionTrack e non oggetto di studi del corpus).
 
 \section{Tecniche di Pre-Processing e Image Enhancement Subacqueo}\label{sec:enhancement}
 
@@ -45,7 +45,7 @@ Tuttavia, l'analisi critica evidenzia due controindicazioni. In primo luogo, \ci
 
 \subsection{Architetture One-Stage e Famiglia YOLO in Ambito Subacqueo}\label{subsec:yolo_subacqueo}
 
-Le rassegne generali \citep{zou2023survey} \citep{terven2023yolo} ricostruiscono l'evoluzione dei rilevatori verso architetture \emph{single-stage} sempre più efficienti. In ambito subacqueo il divario computazionale rispetto ai modelli più onerosi è documentato dagli studi comparativi: nella Tabella~3 di \citep{liufms2024}, su Brackish con una RTX 2080Ti, RetinaNet ($206{,}0$ GFLOPs) e RT-DETR ($109{,}0$ GFLOPs) raggiungono $22$ FPS contro i $59$--$63$ FPS di YOLOv8n e LFN-YOLO; in \citep{huchen2025moa} Faster R-CNN richiede $213{,}3$ GFLOPs per $9{,}6$ FPS. Gran parte degli studi analizzati converge pertanto sulle architetture \emph{single-stage} della famiglia \textbf{YOLO}, strutturate in tre macro-componenti: una \emph{backbone} convoluzionale per l'estrazione gerarchica delle caratteristiche, un \emph{neck} multi-scala (FPN/PAN) per combinare semantica ad alto livello e dettagli spaziali fini, e una \emph{detection head} per la regressione delle coordinate e la classificazione, seguita dalla soppressione dei massimi non locali (NMS).
+Le rassegne generali \citep{zou2023survey, terven2023yolo} ricostruiscono l'evoluzione dei rilevatori verso architetture \emph{single-stage} sempre più efficienti. In ambito subacqueo il divario computazionale rispetto ai modelli più onerosi è documentato dagli studi comparativi: nella Tabella~3 di \citep{liufms2024}, su Brackish con una RTX 2080Ti, RetinaNet ($206{,}0$ GFLOPs) e RT-DETR ($109{,}0$ GFLOPs) raggiungono $22$ FPS contro i $59$--$63$ FPS di YOLOv8n e LFN-YOLO; in \citep{huchen2025moa} Faster R-CNN richiede $213{,}3$ GFLOPs per $9{,}6$ FPS. Gran parte degli studi analizzati converge pertanto sulle architetture \emph{single-stage} della famiglia \textbf{YOLO}, strutturate in tre macro-componenti: una \emph{backbone} convoluzionale per l'estrazione gerarchica delle caratteristiche, un \emph{neck} multi-scala (FPN/PAN) per combinare semantica ad alto livello e dettagli spaziali fini, e una \emph{detection head} per la regressione delle coordinate e la classificazione, seguita dalla soppressione dei massimi non locali (NMS).
 
 Un riscontro empirico rilevante proviene da \citep{gasparovic2023}, che confrontano YOLOv4, v5, v6, v7 e v8 su 3.021 immagini di un ROV in ispezione di condotte sottomarine (5 classi, \emph{split} 80:10:10 con criterio non specificato), usando ogni volta la variante più grande disponibile (YOLOv5l6, YOLOv6l6, YOLOv7-e6e, YOLOv8x). Il progresso generazionale non è monotono: YOLOv5 ottiene il miglior $\text{mAP}@0.5$ ($97{,}10\%$), seguito da YOLOv7 ($96{,}30\%$), YOLOv6 ($95{,}30\%$), YOLOv8 ($95{,}10\%$) e YOLOv4 ($94{,}21\%$), con differenze contenute (circa $3$ punti tra primo e ultimo). Vanno però fatte due cautele: il confronto riguarda modelli di taglia grande, non \emph{nano}, e la tabella degli autori riporta valori identici di precision e recall per YOLOv4 e YOLOv5 ($0{,}901$ e $0{,}951$), un possibile refuso. Il risultato suggerisce comunque di confrontare empiricamente più generazioni (\emph{YOLOv5n}, \emph{YOLOv8n}, \emph{YOLO11n}) sullo specifico dominio applicativo anziché adottare a priori l'ultima versione rilasciata.
 
@@ -63,7 +63,7 @@ Dall'analisi incrociata dei benchmark emergono due evidenze. La prima riguarda i
 
 \subsection{Matrice Comparativa di Trade-Off per la Object Detection}\label{subsec:tabella_detection}
 
-La Tabella~\ref{tab:tradeoff_detection} sintetizza i principali modelli di \emph{object detection} analizzati nel corpus, mettendone a confronto architettura di base, modifiche proposte, dataset di validazione, accuratezza, complessit\`a e velocit\`a di inferenza.
+La Tabella~\ref{tab:tradeoff_detection} sintetizza\footnote{\nr: dato non riportato dallo studio. I valori non sono confrontabili tra righe diverse perché ottenuti su dataset, \emph{split} e hardware differenti. $^{\ddagger}$ mAP@0.5:0.95 rispettivamente su Brackish, URPC e TrashCan, da \citep{liufms2024}.} i principali modelli di \emph{object detection} analizzati nel corpus, mettendone a confronto architettura di base, modifiche proposte, dataset di validazione, accuratezza, complessit\`a e velocit\`a di inferenza.
 
 \begin{table}[htbp]
 \centering
@@ -99,9 +99,6 @@ ULFD-YOLO \citep{zhanganimals2026} & YOLOv11n + MobileNetV4-tiny + Hyper-YOLO + 
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize \nr: dato non riportato dallo studio. I valori non sono confrontabili tra righe diverse perché ottenuti su dataset, \emph{split} e hardware differenti. $^{\ddagger}$ mAP@0.5:0.95 rispettivamente su Brackish, URPC e TrashCan, da \citep{liufms2024}.\normalsize
-
-
 \section{Algoritmi di Multi-Object Tracking (MOT) in Ambiente Subacqueo}\label{sec:tracking}
 
 \subsection{Paradigmi di Associazione Dati: Motion-Only vs.\ Appearance-Based Re-ID}\label{subsec:paradigmi_mot}
@@ -132,7 +129,7 @@ L'esame degli studi di tracking inclusi nel corpus evidenzia i seguenti risultat
 
 \subsection{Matrice Comparativa di Trade-Off per il Multi-Object Tracking}\label{subsec:tabella_tracking}
 
-La Tabella~\ref{tab:tradeoff_tracking} riepiloga le prestazioni quantitative e l'impatto computazionale delle principali soluzioni di \emph{Multi-Object Tracking} subacqueo emerse dalla revisione.
+La Tabella~\ref{tab:tradeoff_tracking} riepiloga\footnote{\nr: dati non verificati sul full-text. I valori non sono confrontabili tra righe: dataset, detector e hardware sono diversi, e solo uno studio verificato (\citep{he2024}) riporta IDF1, mentre nessuno riporta HOTA.} le prestazioni quantitative e l'impatto computazionale delle principali soluzioni di \emph{Multi-Object Tracking} subacqueo emerse dalla revisione.
 
 \begin{table}[htbp]
 \centering
@@ -158,7 +155,7 @@ Deep OC-SORT \citep{nabiebu2026deepocsort}$^\dagger$ & YOLOX & 52,61 & 49,95 & 4
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize \nr: non riportato dallo studio; $\dagger$ dati non verificati sul full-text. I valori non sono confrontabili tra righe: dataset, detector e hardware sono diversi, e solo uno studio verificato (\citep{he2024}) riporta IDF1, mentre nessuno riporta HOTA. Questa eterogeneità  delle metriche è essa stessa un risultato (Sezione~\ref{sec:reporting_results}).\normalsize
+
 
 
 \section{Completezza del reporting e analisi bibliometrica}\label{sec:reporting_results}
@@ -167,7 +164,7 @@ Deep OC-SORT \citep{nabiebu2026deepocsort}$^\dagger$ & YOLOX & 52,61 & 49,95 & 4
 Sulla base dei metadati bibliografici, i $14$ studi primari sperimentali identificabili nel corpus sono distribuiti per anno come segue: $2$ nel 2022, $3$ nel 2023, $2$ nel 2024, $4$ nel 2025 e $3$ nel 2026; per tipo, $9$ sono articoli su rivista, $4$ atti di convegno e $1$ \emph{preprint}. L'analisi descrive la produzione, non il suo impatto: mostra una letteratura recente e in crescita, con una quota consistente di lavori pubblicati nel 2025--2026.
 
 \subsection{Completezza del reporting}
-La Tabella~\ref{tab:reporting} applica gli elementi R1--R6 della Sezione~\ref{sec:reporting_quality} ai dieci studi di cui è stato verificato il \emph{full-text}.
+La Tabella~\ref{tab:reporting} applica gli elementi R1--R6 della Sezione~\ref{sec:reporting_quality} ai dieci studi di cui è stato verificato il \emph{full-text}\footnote{n.a.: non applicabile (studio di sola detection); \nr: non riportato. Gli studi $\dagger$ ($14 - 10 = 4$) non sono inclusi per mancanza del \emph{full-text}.}.
 
 \begin{table}[htbp]
 \centering
@@ -203,10 +200,8 @@ La Tabella~\ref{tab:reporting} applica gli elementi R1--R6 della Sezione~\ref{se
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize n.a.: non applicabile (studio di sola detection); \nr: non riportato. Gli studi $\dagger$ ($14 - 10 = 4$) non sono inclusi per mancanza del \emph{full-text}.\normalsize
-
 \medskip
-Dall'analisi emergono tre risultati. Primo, solo uno dei dieci studi (\citep{ebubytetrack2025}) dichiara uno \emph{split} per video, mentre quattro usano uno \emph{split} per immagine, casuale dove dichiarato (\citep{zhao2022} \citep{li2022} \citep{liufms2024} \citep{zhanganimals2026}), e cinque non specificano il criterio. Poiché Brackish è costituito da fotogrammi estratti da video (l'audit del progetto mostra che $89$ video su $98$ coincidono con quelli di BrackishMOT), lo \emph{split} casuale per immagine mette in training e test frame quasi identici e può gonfiare le metriche; i valori ($96$--$97\%$ di $\text{mAP}@0.5$ su Brackish) vanno quindi letti con cautela e non sono confrontabili con quelli ottenuti con \emph{split} per video. Secondo, tra i tre studi di tracking verificati (\citep{he2024} \citep{zhai2023} \citep{ebubytetrack2025}) nessuno riporta HOTA, solo uno riporta IDF1 e non risulta riportata alcuna latenza di coda né memoria di picco: i risultati di tracking non sono quindi confrontabili. Terzo, l'hardware di inferenza è dichiarato solo da cinque studi su dieci. Queste carenze motivano le scelte di VisionTrack (\emph{split} per video, HOTA e IDF1 con \texttt{TrackEval}, hardware e latenza dichiarati) e costituiscono una raccomandazione per chi farà  ricerca in questo ambito.
+Dall'analisi emergono tre risultati. Primo, solo uno dei dieci studi (\citep{ebubytetrack2025}) dichiara uno \emph{split} per video, mentre quattro usano uno \emph{split} per immagine, casuale dove dichiarato (\citep{zhao2022, li2022, liufms2024, zhanganimals2026}), e cinque non specificano il criterio. Poiché Brackish è costituito da fotogrammi estratti da video (l'audit del progetto mostra che $89$ video su $98$ coincidono con quelli di BrackishMOT), lo \emph{split} casuale per immagine mette in training e test frame quasi identici e può gonfiare le metriche; i valori ($96$--$97\%$ di $\text{mAP}@0.5$ su Brackish) vanno quindi letti con cautela e non sono confrontabili con quelli ottenuti con \emph{split} per video. Secondo, tra i tre studi di tracking verificati (\citep{he2024, zhai2023, ebubytetrack2025}) nessuno riporta HOTA, solo uno riporta IDF1 e non risulta riportata alcuna latenza di coda né memoria di picco: i risultati di tracking non sono quindi confrontabili. Terzo, l'hardware di inferenza è dichiarato solo da cinque studi su dieci. Queste carenze motivano le scelte di VisionTrack (\emph{split} per video, HOTA e IDF1 con \texttt{TrackEval}, hardware e latenza dichiarati) e costituiscono una raccomandazione per chi farà  ricerca in questo ambito.
 
 \section{Deployment su Piattaforme Embedded Edge e Sintesi dei Punti Chiave}\label{sec:edge_sintesi}
 
@@ -228,7 +223,7 @@ Per una piattaforma \emph{embedded} intermedia quale \textbf{NVIDIA Jetson TX2} 
 \noindent In sintesi, lo stato dell'arte analizzato restituisce cinque punti chiave per lo sviluppo di \textbf{VisionTrack}:
 
 \begin{enumerate}
-    \item \textbf{Consolidamento del paradigma Tracking-by-Detection:} l'accoppiamento tra un rilevatore \emph{single-stage} della famiglia YOLO e un tracker basato su filtro di Kalman è lo schema modulare più usato negli studi analizzati \citep{ebubytetrack2025} \citep{zhai2023} \citep{he2024}.
+    \item \textbf{Consolidamento del paradigma Tracking-by-Detection:} l'accoppiamento tra un rilevatore \emph{single-stage} della famiglia YOLO e un tracker basato su filtro di Kalman è lo schema modulare più usato negli studi analizzati \citep{ebubytetrack2025, he2024}.
     \item \textbf{Competitività  dei modelli YOLO nano standard:} su Brackish le varianti nano non modificate stanno in un intervallo di circa $0{,}6$ punti di $\text{mAP}@0.5$ \citep{liufms2024} e in \citep{zhanganimals2026} un modello ultraleggero personalizzato non migliora la localizzazione rispetto a YOLOv11n; inoltre la versione più recente non è necessariamente la migliore \citep{gasparovic2023}, pur su modelli di taglia grande.
     \item \textbf{ByteTrack contro BoT-SORT: evidenza limitata.} ByteTrack dà  buoni risultati su GFISHERD24 senza Re-ID \citep{ebubytetrack2025}, ma non è confrontato con altri tracker nello stesso studio; il confronto diretto con BoT-SORT in \citep{he2024} mostra differenze marginali a parità  di detector, e le prestazioni dipendono dalle soglie di associazione.
     \item \textbf{Moto della camera: evidenza diretta assente.} Nessuno degli studi verificati valuta in modo controllato il beneficio della compensazione del moto camera in acqua; il suo costo ($\approx 18\%$ di FPS in \citep{he2024}) non è attribuibile alla sola compensazione. L'impatto va misurato sperimentalmente.
