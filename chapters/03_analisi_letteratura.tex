@@ -1,12 +1,18 @@
 \chapter{Sintesi dei Principali Risultati e Analisi della Letteratura}\label{chap:analisi_letteratura}
 
-\begin{preamble}
-Questo capitolo presenta i risultati emersi dall'analisi sistematica della letteratura scientifica relativa alla visione artificiale in ambiente subacqueo. Dopo aver inquadrato il paradigma architetturale dominante (\textit{Tracking-by-Detection}), la rassegna esamina criticamente lo stato dell'arte lungo tre direttrici tecniche: (i) tecniche di \textit{pre-processing} e miglioramento dell'immagine subacquea, (ii) algoritmi di \textit{object detection} leggeri per il rilevamento della fauna marina e (iii) metodi di \textit{multi-object tracking} (MOT) e associazione dati. Ciascuna area \`e corredata da matrici comparative di \textit{trade-off} tra accuratezza, complessit\`a computazionale e prestazioni \textit{real-time} su piattaforme \textit{embedded}.
-\end{preamble}
+\section{Inquadramento e struttura del capitolo}\label{sec:introduzione_letteratura}
+
+Questo capitolo presenta i risultati emersi dall'analisi sistematica della letteratura scientifica relativa alla visione artificiale in ambiente subacqueo. Dopo aver inquadrato il paradigma architetturale dominante (\textit{Tracking-by-Detection}), la rassegna esamina criticamente lo stato dell'arte lungo tre direttrici tecniche:
+\begin{enumerate}
+    \item tecniche di \textit{pre-processing} e miglioramento dell'immagine subacquea;
+    \item algoritmi di \textit{object detection} leggeri per il rilevamento della fauna marina;
+    \item metodi di \textit{multi-object tracking} (MOT) e associazione dati.
+\end{enumerate}
+Ciascuna area \`e corredata da matrici comparative di \textit{trade-off} tra accuratezza, complessit\`a computazionale e prestazioni \textit{real-time} su piattaforme \textit{embedded}.
 
 \section{Architettura Generale delle Pipeline di Visione Subacquea}\label{sec:architettura_pipeline}
 
-Dall'analisi del corpus selezionato emerge un ampio consenso attorno al paradigma modulare \emph{Tracking-by-Detection} (TBD) quale architettura di riferimento per il monitoraggio automatizzato della fauna marina tramite veicoli subacquei senza equipaggio (ROV e AUV) \citep{ebubytetrack2025} \citep{he2024} \citep{zhai2023}. A differenza degli approcci \emph{end-to-end} congiunti (come TransTrack o FairMOT), che unificano rilevamento e associazione in un'unica rete neurale, il paradigma TBD disaccoppia il problema in stadi sequenziali indipendenti:
+Dall'analisi delle pubblicazioni selezionate emerge un ampio consenso attorno al paradigma modulare \emph{Tracking-by-Detection} (TBD) quale architettura di riferimento per il monitoraggio automatizzato della fauna marina tramite veicoli subacquei senza equipaggio (ROV e AUV) \citep{ebubytetrack2025} \citep{he2024} \citep{zhai2023}. A differenza degli approcci \emph{end-to-end} congiunti (come TransTrack o FairMOT), che unificano rilevamento e associazione in un'unica rete neurale, il paradigma TBD disaccoppia il problema in stadi sequenziali indipendenti:
 
 \begin{enumerate}
     \item \textbf{Acquisizione e Pre-Processing:} normalizzazione del flusso video e applicazione opzionale di filtri di \emph{enhancement} radiometrico o di contrasto per attenuare torbidit\`a, dominante cromatica blu-verde e scattering \citep{jian2021} \citep{li2022}.
@@ -15,7 +21,12 @@ Dall'analisi del corpus selezionato emerge un ampio consenso attorno al paradigm
     \item \textbf{Post-Processing ed Estrazione Dati:} filtraggio delle tracce spurie, conteggio degli individui ed esportazione delle traiettorie temporali per analisi ecologiche o di navigazione \citep{liuj2024benthic}.
 \end{enumerate}
 
-La prevalenza del modello TBD in ambito marino è motivata da due fattori ingegneristici: (i) la possibilità  di sostituire o aggiornare separatamente il modulo di \emph{detection} e quello di \emph{tracking} in base ai vincoli hardware di bordo, ragione per cui il paradigma è definito modulare \citep{ebubytetrack2025}; (ii) la disponibilità  di strumenti maturi di ottimizzazione per le reti convoluzionali \emph{single-stage}, come l'esportazione in ONNX e TensorRT, adottata come requisito da VisionTrack (Capitolo~\ref{chap:discussione}). Il confronto diretto del consumo di memoria rispetto ai tracker \emph{joint} basati su Transformer non è invece quantificato negli studi analizzati.
+La prevalenza del modello TBD in ambito marino è motivata da due fattori ingegneristici:
+\begin{enumerate}
+    \item la possibilità di sostituire o aggiornare separatamente il modulo di \emph{detection} e quello di \emph{tracking} in base ai vincoli hardware di bordo, ragione per cui il paradigma è definito modulare \citep{ebubytetrack2025};
+    \item la disponibilità di strumenti maturi di ottimizzazione per le reti convoluzionali \emph{single-stage}, come l'esportazione in ONNX e TensorRT, adottata come requisito da VisionTrack (Capitolo~\ref{chap:discussione}).
+\end{enumerate}
+Il confronto diretto del consumo di memoria rispetto ai tracker \emph{joint} basati su Transformer non è invece quantificato negli studi analizzati.
 
 Dal punto di vista sperimentale, la letteratura valida le pipeline su dataset diversi: \textbf{Brackish} (acque salmastre torbide, sei classi: granchi, pesci di taglia normale e piccola, stelle marine, gamberi e meduse) \citep{pedersen2019brackish} \citep{liufms2024}, \textbf{URPC} (organismi bentonici) e \textbf{TrashCan} \citep{liufms2024}, \textbf{WildFish} \citep{zhanganimals2026} e \textbf{GFISHERD24} (455 video naturali del Golfo del Messico, 232.661 frame annotati) \citep{ebubytetrack2025}. Iniziative come \textbf{FathomNet} \citep{katija2022fathomnet} aggregano immagini annotate da esperti per addestrare modelli per l'oceano. Per un progetto di tracking sono rilevanti soprattutto i dataset con annotazioni video (BrackishMOT e DeepSea-MOT, usati da VisionTrack e non oggetto di studi del corpus).
 
@@ -102,7 +113,11 @@ Nel dominio del \emph{Multi-Object Tracking} (MOT), la letteratura distingue due
     \item \textbf{Tracker ibridi con Re-Identificazione visiva (\emph{Appearance-Based Re-ID}) e Compensazione del Moto:} integrano al modello cinematico un descrittore estratto da una rete CNN dedicata (\emph{Re-ID}) per riconoscere l'aspetto dell'oggetto dopo occlusioni prolungate, come in \textbf{DeepSORT} \citep{wojke2017deepsort} e \textbf{StrongSORT} \citep{du2023strongsort}. Algoritmi pi\`u recenti, quali \textbf{BoT-SORT} \citep{aharon2022botsort}, \textbf{OC-SORT} \citep{cao2023ocsort} e \textbf{Deep OC-SORT} \citep{maggiolino2023deepocsort}, introducono inoltre la \emph{Global Motion Compensation} (GMC) per stimare il moto apparente dello sfondo indotto dalla telecamera e un aggiornamento del filtro centrato sulle osservazioni per gestire traiettorie non lineari.
 \end{itemize}
 
-In ambito biologico marino, l'impiego di reti Re-ID visive presenta due criticità : (i) gli esemplari della stessa specie mostrano un'elevata omogeneità  morfologica e cromatica (a differenza dei pedoni dei benchmark terrestri MOT17/MOT20), il che rende gli \emph{embedding} visivi poco discriminanti; si tratta di un'osservazione ragionevole ma che gli studi analizzati non quantificano con un test dedicato; (ii) l'esecuzione di una seconda rete su ogni \emph{crop} rilevato riduce il \emph{frame rate}: in \citep{zhai2023} i FPS passano da $100$ del solo detector a $34$ (GPU) e $12$ (CPU) della pipeline completa con StrongSORT e MuDeep.
+In ambito biologico marino, l'impiego di reti Re-ID visive presenta due criticità:
+\begin{enumerate}
+    \item gli esemplari della stessa specie mostrano un'elevata omogeneità morfologica e cromatica (a differenza dei pedoni dei benchmark terrestri MOT17/MOT20), il che rende gli \emph{embedding} visivi poco discriminanti; si tratta di un'osservazione ragionevole, ma gli studi analizzati non la quantificano con un test dedicato;
+    \item l'esecuzione di una seconda rete su ogni \emph{crop} rilevato riduce il \emph{frame rate}: in \citep{zhai2023} i FPS passano da $100$ del solo detector a $34$ (GPU) e $12$ (CPU) della pipeline completa con StrongSORT e MuDeep.
+\end{enumerate}
 
 \subsection{Analisi Critica degli Studi di Tracking Subacqueo}\label{subsec:studi_tracking}
 
@@ -203,7 +218,11 @@ L'analisi dei requisiti hardware mostra una netta divaricazione tra gli ambienti
     \item \textbf{NVIDIA Jetson Xavier NX e AGX Orin:} nella tabella comparativa di \citep{huchen2025moa} MOA-YOLO ($7{,}12$ M parametri, $27{,}7$ GFLOPs) raggiunge $35{,}7$ FPS contro i $32{,}7$ di YOLOv8s (gli esperimenti sono eseguiti su desktop e su Xavier NX; la tabella non specifica la piattaforma di misura). \citep{liufms2024} mostrano su AGX Orin solo una dimostrazione qualitativa con camera subacquea in vasca, senza metriche di latenza.
 \end{itemize}
 
-Per una piattaforma \emph{embedded} intermedia quale \textbf{NVIDIA Jetson TX2} (architettura Pascal, $256$ \emph{CUDA core}, $8$ GB di memoria condivisa), la letteratura analizzata non fornisce benchmark di pipeline \emph{end-to-end} (detection e tracking). I dati disponibili permettono comunque di formulare due ipotesi di lavoro, da verificare sperimentalmente: (i) i modelli oltre i $15$ GFLOPs restano sotto $9$ FPS su una scheda di fascia bassa (Jetson Nano), quindi su TX2 conviene partire da architetture \emph{nano} ($\le 9$ GFLOPs) esportate in TensorRT; (ii) un frame rate $\ge 10$ FPS è auspicabile anche per il tracker, perché il filtro di Kalman assume un moto lineare e le sue stime peggiorano quando l'intervallo tra osservazioni cresce \citep{cao2023ocsort}; si tratta di un ragionamento ingegneristico, non di un risultato misurato negli studi.
+Per una piattaforma \emph{embedded} intermedia quale \textbf{NVIDIA Jetson TX2} (architettura Pascal, $256$ \emph{CUDA core}, $8$ GB di memoria condivisa), la letteratura analizzata non fornisce benchmark di pipeline \emph{end-to-end} (detection e tracking). I dati disponibili permettono comunque di formulare due ipotesi di lavoro, da verificare sperimentalmente:
+\begin{enumerate}
+    \item i modelli oltre i $15$ GFLOPs restano sotto $9$ FPS su una scheda di fascia bassa (Jetson Nano), quindi su TX2 conviene partire da architetture \emph{nano} ($\le 9$ GFLOPs) esportate in TensorRT;
+    \item un frame rate $\ge 10$ FPS è auspicabile anche per il tracker, perché il filtro di Kalman assume un moto lineare e le sue stime peggiorano quando l'intervallo tra osservazioni cresce \citep{cao2023ocsort}; si tratta di un ragionamento ingegneristico, non di un risultato misurato negli studi.
+\end{enumerate}
 
 \medskip
 \noindent In sintesi, lo stato dell'arte analizzato restituisce cinque punti chiave per lo sviluppo di \textbf{VisionTrack}:
